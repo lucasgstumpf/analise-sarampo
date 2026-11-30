@@ -49,6 +49,7 @@ SILVER_POPULACAO = SILVER / "populacao"          # população por município x 
 # ---------------------------------------------------------------- gold
 GOLD_VACINACAO = GOLD / "vacinacao"
 GOLD_DEMOGRAFIA = GOLD / "demografia"            # nascidos vivos, população e cobertura vacinal 2020+
+GOLD_INTEGRADA = GOLD / "integrada"              # cobertura x casos por UF/município e ano (passo 21)
 
 # ---------------------------------------------------------------- staging
 # Os .zip mensais do SI-PNI têm vários GB e ficam aqui só até serem filtrados (o 03 apaga

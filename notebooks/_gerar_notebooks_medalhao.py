@@ -202,7 +202,7 @@ plt.tight_layout(); plt.show()'''),
 Cada célula é o volume do mês **relativo à média da própria UF** (100 = média). Assim se comparam ritmos entre UFs grandes e pequenas; células escuras = mês mais forte."""),
     ("code", '''h = uf_mes.pivot_table(index="uf_paciente", columns="ano_mes", values="doses", aggfunc="sum").fillna(0)
 h = h[h.sum(axis=1) > 5000]
-rel = h.div(h.mean(axis=1), axis=0) * 100
+rel = (h.div(h.mean(axis=1), axis=0) * 100).astype(float)
 rel = rel.loc[h.sum(axis=1).sort_values(ascending=False).index]
 fig, ax = plt.subplots(figsize=(12, 8))
 im = ax.imshow(rel.values, aspect="auto", cmap="Blues")

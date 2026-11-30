@@ -24,6 +24,7 @@ pipeline/
 ├── 12_gold_ibge.py                malhas e população copiadas para a gold (notebook 09)
 ├── 13_gold_sipni_historico.py     SI-PNI 1994-2019 (doses e cobertura) + série anual consolidada 1994-hoje
 ├── 14_gold_validacao.py           compara a gold com as referências oficiais do MS (data/referencia/)
+├── 21_gold_integrada.py           cobertura x casos x população por UF/município e ano (análise visual)
 ├── comum/
 │   ├── datasus.py                 download do FTP, .dbc -> .dbf -> .csv, leitura da bronze
 │   ├── dbc_puro.py                conversão .dbc -> .dbf em Python puro (se o pyreaddbc não instalar)
@@ -210,6 +211,18 @@ anterior como população-alvo de 1 ano, ano corrente proporcional aos meses com
 UF e Brasil, 1990-hoje: tabela oficial do MS até 2006 (o SINAN do FTP começa em 2007) e SINAN
 depois, com as colunas oficiais ao lado em todos os anos.
 
+**Passo 21, `data/gold/integrada/`**: junta cobertura, casos e população numa tabela só, base
+da análise visual (notebooks 12+ e o painel interativo). Não lê bronze nem silver, só a gold.
+
+| Tabela | Granularidade |
+|---|---|
+| `gold_integrada_uf_ano` | nível (Brasil/UF) x ano, 1994-hoje: população, cobertura D1/D2, abandono, meta (≥ 95%), cobertura D1 do ano anterior e média dos 3 anos anteriores, casos, óbitos, incidência por 100 mil, e o resumo municipal (municípios na meta e com caso) |
+| `gold_integrada_municipio_ano` | município x ano, 2007-hoje (anos com SINAN): as mesmas colunas, com cobertura do CPNI até 2019 e nominal depois (coluna `observacao_cobertura` marca 2019 incompleto, 2020 subestimado e o ano parcial) |
+| `gold_perfil_social_uf` | uma linha por UF: região, renda per capita e Gini (PNAD 2024) e votos no 2º turno de 2022 (TSE), de `data/referencia/` |
+
+Caso confirmado e UF/município do caso seguem a mesma regra do passo 14 (residência; notificação
+se a residência está vazia). A população de 2026 repete a de 2025 (`populacao_ano_referencia`).
+
 **Passo 14, `data/gold/validacao/`** (roda por último): compara a gold com as referências
 oficiais de `data/referencia/` (ver o README de lá): casos confirmados e óbitos por UF e ano
 contra a tabela do MS (1990-2026), e cobertura vacinal por UF e ano contra o TabNet
@@ -227,7 +240,7 @@ justificativa em `data/referencia/divergencias_conhecidas.csv`. Com
 Lacunas: 2019 está incompleto na fonte (SI-PNI agregado descontinuado). O ano da data de
 corte é parcial em todas as fontes.
 
-Todos os notebooks (01-09) leem só `data/gold/`.
+Todos os notebooks leem só `data/gold/` (e `data/referencia/` quando cruzam com fontes externas).
 
 ## Migração da estrutura antiga
 

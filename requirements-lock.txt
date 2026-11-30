@@ -63,6 +63,7 @@ MarkupSafe==3.0.3
 matplotlib-inline==0.2.2
 matplotlib==3.11.1
 mistune==3.3.4
+narwhals==2.29.0
 nbclient==0.11.0
 nbconvert==7.17.1
 nbformat==5.11.1
@@ -78,6 +79,7 @@ parso==0.8.7
 pexpect==4.9.0
 pillow==12.3.0
 platformdirs==4.11.7
+plotly==7.2.0
 prometheus_client==0.26.0
 prompt_toolkit==3.0.53
 psutil==7.2.2
@@ -99,6 +101,7 @@ rfc3986-validator==0.1.1
 rfc3987-syntax==1.1.0
 rpds-py==2026.6.3
 seaborn==0.13.2
+scipy==1.18.1
 Send2Trash==2.1.0
 six==1.17.0
 soupsieve==2.9.2

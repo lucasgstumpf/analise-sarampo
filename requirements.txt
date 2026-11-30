@@ -23,3 +23,5 @@ matplotlib>=3.11.2
 contourpy>=1.4.0      # dependência do matplotlib; a 1.3.3 não tem wheel para Python 3.15
 kiwisolver>=1.5.1     # idem
 seaborn>=0.13.2
+scipy>=1.16.0         # correlação de Spearman (notebooks 12+)
+plotly>=6.0.0         # painel interativo (notebook 14)

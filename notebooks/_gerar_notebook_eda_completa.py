@@ -122,7 +122,7 @@ print(f"Fim de semana: {(dow[5] + dow[6]) / dow.sum() * 100:.1f}% das doses")"""
 
 md("### 2.3 Calendário: mês x dia da semana\\nMostra se campanhas de sábado (dia D) mudam o padrão semanal em algum mês.")
 code("""cal = dia.groupby(["ano_mes", dia["data_vacinacao"].dt.dayofweek])["doses"].sum().unstack().fillna(0)
-cal = cal.div(cal.sum(axis=1), axis=0) * 100
+cal = (cal.div(cal.sum(axis=1), axis=0) * 100).astype(float)
 cal.columns = dias
 fig, ax = plt.subplots(figsize=(9, 7))
 im = ax.imshow(cal.values, aspect="auto", cmap="Blues")
@@ -330,7 +330,7 @@ print("UFs com mais doses em adultos:", uf_ad.to_dict())""")
 md("### Adultos: campanhas por UF e mês\\nCélula = doses em adultos 20-59 na UF e mês, relativo à média da UF (100 = média). Manchas escuras isoladas = ação pontual.")
 code("""h = tabela(ad, "uf_paciente", "ano_mes")
 h = h[h.sum(axis=1) > 5000]
-rel = h.div(h.mean(axis=1), axis=0) * 100
+rel = (h.div(h.mean(axis=1), axis=0) * 100).astype(float)
 rel = rel.loc[h.sum(axis=1).sort_values(ascending=False).index]
 fig, ax = plt.subplots(figsize=(12, 7))
 im = ax.imshow(rel.values, aspect="auto", cmap="Blues")

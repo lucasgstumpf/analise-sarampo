@@ -286,9 +286,12 @@ pop_uf = pop.groupby("uf")["populacao"].sum()
 
 # 2. Tabelas Analíticas Gold
 uf_mes = pd.read_parquet(CAMINHO_GOLD / "gold_doses_uf_mes.parquet")
+uf_mes = uf_mes[uf_mes["ano_mes"] >= "2025-01"]  # a análise cobre jan/2025 em diante; a gold começa em 2020
 coorte = pd.read_parquet(CAMINHO_GOLD / "gold_coorte_criancas_municipio.parquet")
 perfil = pd.read_parquet(CAMINHO_GOLD / "gold_perfil.parquet")
 atraso = pd.read_parquet(CAMINHO_GOLD / "gold_atraso_registro.parquet")
+perfil = perfil[perfil["ano_mes"] >= "2025-01"]
+atraso = atraso[atraso["ano_mes"] >= "2025-01"]
 
 periodo = f"{uf_mes['ano_mes'].min()} a {uf_mes['ano_mes'].max()}"
 total_doses = uf_mes["doses"].sum()
@@ -470,7 +473,8 @@ norm_d1d2 = mcolors.Normalize(vmin=0, vmax=vmax_d1d2)
 
 # 2. Escala divergente centrada na mediana nacional da coorte
 mediana_coorte = pct_coorte.median()
-norm_div = mcolors.TwoSlopeNorm(vcenter=mediana_coorte, vmin=35, vmax=65)
+amplitude = float(max(mediana_coorte - pct_coorte.min(), pct_coorte.max() - mediana_coorte))  # limites vêm dos dados
+norm_div = mcolors.TwoSlopeNorm(vcenter=mediana_coorte, vmin=mediana_coorte - amplitude, vmax=mediana_coorte + amplitude)
 
 fig, axes = plt.subplots(2, 2, figsize=(16, 13))
 
