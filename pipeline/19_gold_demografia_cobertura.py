@@ -28,6 +28,9 @@ Saída: data/gold/demografia/
     gold_populacao_uf_ano               ano x UF e Brasil
     gold_cobertura_nominal_municipio_ano  2020+: doses D1/D2, população-alvo e cobertura
     gold_cobertura_nominal_uf_ano         2020+: o mesmo por UF e Brasil
+    gold_doses_d1_d2_nominal_uf_mes       2020+: doses D1/D2 de crianças de 1 ano por mês da
+                                        vacinação e UF de aplicação (para a cobertura mensal
+                                        móvel do passo 22)
     gold_serie_cobertura_uf_ano         1994-hoje, D1 e D2: CPNI do FTP (1994-2016), TabNet
                                         (2017-2022) e nominal (2023+); a coluna fonte diz qual
 Uso:   python pipeline/19_gold_demografia_cobertura.py
@@ -109,7 +112,7 @@ def populacao() -> pd.DataFrame:
 
 
 def doses_nominais(con) -> tuple[pd.DataFrame, int]:
-    """Doses D1 e D2 em crianças de 1 ano, por ano da vacinação e município de aplicação.
+    """Doses D1 e D2 em crianças de 1 ano, por mês da vacinação e município de aplicação.
     Devolve também quantos meses do último ano têm dados (para o ano corrente)."""
     filtros = " ".join(f", count(*) FILTER (WHERE {cond}) AS doses_{nome}" for nome, cond in NUMERADOR.items())
     doses = con.sql(f"""
@@ -117,7 +120,8 @@ def doses_nominais(con) -> tuple[pd.DataFrame, int]:
                    WHERE idade_paciente = {IDADE_ALVO} AND data_vacinacao IS NOT NULL
                      AND year(data_vacinacao) >= {config.ANO_INICIAL_SIPNI_DOSES}
                      AND data_vacinacao <= DATE '{config.DATA_CORTE}')
-        SELECT year(data_vacinacao)::BIGINT AS ano, codigo_municipio_estabelecimento AS codigo_municipio {filtros}
+        SELECT year(data_vacinacao)::BIGINT AS ano, strftime(data_vacinacao, '%Y-%m') AS ano_mes,
+               codigo_municipio_estabelecimento AS codigo_municipio {filtros}
         FROM s GROUP BY ALL ORDER BY ALL""").df()
     ultimo_mes = con.sql(f"SELECT max(ano_mes) FROM read_parquet('{SILVER_DOSES}')").fetchall()[0][0]
     return doses, int(ultimo_mes[5:7]) if int(ultimo_mes[:4]) == doses["ano"].max() else 12
@@ -216,8 +220,12 @@ def main() -> None:
 
     con = duckdb.connect()
     con.execute(f"SET memory_limit='{config.DUCKDB_MEMORIA}'")
-    doses, meses = doses_nominais(con)
+    doses_mes, meses = doses_nominais(con)
     con.close()
+    uf_mes = (doses_mes.assign(codigo_uf=doses_mes["codigo_municipio"].str[:2]).dropna(subset=["codigo_uf"])
+              .groupby(["ano_mes", "codigo_uf"], as_index=False)[["doses_d1", "doses_d2"]].sum())
+    salvar("gold_doses_d1_d2_nominal_uf_mes", uf_mes)
+    doses = doses_mes.groupby(["ano", "codigo_municipio"], as_index=False, dropna=False)[["doses_d1", "doses_d2"]].sum()
     cob = cobertura_nominal(doses, nv, meses)
     colunas = ["ano", "codigo_municipio", "codigo_uf", "doses_d1", "doses_d2", "populacao_alvo",
                "cobertura_d1_percentual", "cobertura_d2_percentual", "ano_sinasc_populacao_alvo",

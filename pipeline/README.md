@@ -25,11 +25,14 @@ pipeline/
 ├── 13_gold_sipni_historico.py     SI-PNI 1994-2019 (doses e cobertura) + série anual consolidada 1994-hoje
 ├── 14_gold_validacao.py           compara a gold com as referências oficiais do MS (data/referencia/)
 ├── 21_gold_integrada.py           cobertura x casos x população por UF/município e ano (análise visual)
+├── 22_gold_integrada_mes.py       casos, doses e cobertura móvel por UF e mês; casos por município e mês
 ├── comum/
 │   ├── datasus.py                 download do FTP, .dbc -> .dbf -> .csv, leitura da bronze
 │   ├── dbc_puro.py                conversão .dbc -> .dbf em Python puro (se o pyreaddbc não instalar)
 │   └── dicionarios.py             de-para de colunas de cada fonte e filtro de vacinas de sarampo
 └── utilitarios/
+    ├── consultar_tabnet.py        cobertura oficial do TabNet por UF e ano (referência do passo 19)
+    ├── consultar_tabnet_doses.py  doses do TabNet por UF e mês, 2007-2022 (referência do passo 22)
     ├── migrar_estrutura_antiga.py move os dados da estrutura antiga para a nova (uma vez só)
     ├── filtrar_mes_manual.py      filtra para sarampo um mês do SI-PNI baixado à mão
     └── ver_primeiras_linhas.py    espia as primeiras linhas de um CSV bruto do SI-PNI
@@ -202,6 +205,7 @@ O CPNI só publica a cobertura da 2ª dose (código 098) a partir de 2013; antes
 | `gold_nascidos_vivos_municipio_ano` / `_uf_ano` | nascidos vivos (SINASC) por município de residência / UF e Brasil, 1994-hoje |
 | `gold_populacao_municipio_ano` / `_uf_ano` | população total, <1, 1, 1-4 e <5 anos, 1980-2025 (IBGE/POP até 1999, SVS depois) |
 | `gold_cobertura_nominal_municipio_ano` / `_uf_ano` | 2020+: doses D1 e D2 de SCR em crianças de 1 ano (município de aplicação), população-alvo (SINASC do ano anterior) e cobertura |
+| `gold_doses_d1_d2_nominal_uf_mes` | 2020+: doses D1 e D2 em crianças de 1 ano por mês da vacinação e UF de aplicação (entrada da cobertura móvel por UF do passo 22) |
 | `gold_serie_cobertura_uf_ano` | cobertura D1 e D2 por UF e Brasil, 1994-hoje: CPNI do FTP até 2016, TabNet (oficial) em 2017-2022, nominal a partir de 2023 (coluna `fonte`) |
 
 A cobertura segue a nota técnica do PNI no TabNet (local de aplicação, nascidos vivos do ano
@@ -212,7 +216,7 @@ UF e Brasil, 1990-hoje: tabela oficial do MS até 2006 (o SINAN do FTP começa e
 depois, com as colunas oficiais ao lado em todos os anos.
 
 **Passo 21, `data/gold/integrada/`**: junta cobertura, casos e população numa tabela só, base
-da análise visual (notebooks 12+ e o painel interativo). Não lê bronze nem silver, só a gold.
+da análise visual (notebook 12). Não lê bronze nem silver, só a gold.
 
 | Tabela | Granularidade |
 |---|---|
@@ -222,6 +226,27 @@ da análise visual (notebooks 12+ e o painel interativo). Não lê bronze nem si
 
 Caso confirmado e UF/município do caso seguem a mesma regra do passo 14 (residência; notificação
 se a residência está vazia). A população de 2026 repete a de 2025 (`populacao_ano_referencia`).
+
+**Passo 22, `data/gold/integrada/`**: as mesmas fontes por mês, para ver o ritmo dos casos e da
+vacinação. Lê a gold e a referência `data/referencia/tabnet_doses_uf_mes.csv` (doses por UF e mês
+do TabNet, 2007-2022, gerada por `utilitarios/consultar_tabnet_doses.py`).
+
+| Tabela | Granularidade |
+|---|---|
+| `gold_integrada_uf_mes` | nível (Brasil/UF) x mês, 2007-01 (início do SINAN, janela comum das análises) até o corte: casos confirmados (2007+, pelo mês de início dos sintomas), incidência por 100 mil, doses aplicadas de vacinas com componente sarampo (todas as idades, UF de aplicação; TabNet até 2019 e nominal desde 2020) e doses por mil habitantes; doses D1/D2 em crianças de 1 ano e cobertura D1/D2 em 12 meses móveis por UF e Brasil (TabNet até 2022, nominal depois; em dezembro equivale à anual) |
+| `gold_casos_municipio_mes` | município de residência x mês com caso confirmado, 2007+ |
+
+Por que o TabNet: o arquivo DPNI de 2019 do FTP termina em maio de 2019 (maio incompleto) e a
+base nominal começa em 2020; o TabNet tem os doze meses. De 2007 a 2016 ele bate com o FTP em todas
+as UFs e meses. Atenção: a partir de 2017 a opção "Tríplice Viral (SCR)" do TabNet deixa de somar
+a SCR de homens (70) e de mulheres em idade fértil (57), que a consulta pede à parte.
+
+A cobertura por UF de 2023 em diante sai de `gold_doses_d1_d2_nominal_uf_mes` (passo 19, que lê
+a silver da base nominal). Sem essa tabela, o passo avisa e preenche só o Brasil, pelo
+`gold_idade_dose`. Em dezembro a cobertura móvel fica, na mediana, a 2 p.p. da série anual em
+2007-2022 (o TabNet oficial usa outro denominador; em 2017, 8,5 p.p.) e é idêntica de 2023 em diante.
+Coluna `observacao`: dez/2020 abaixo do padrão na base nominal e último mês parcial. Os casos ficam
+vazios (não zero) depois do mês da última notificação do SINAN.
 
 **Passo 14, `data/gold/validacao/`** (roda por último): compara a gold com as referências
 oficiais de `data/referencia/` (ver o README de lá): casos confirmados e óbitos por UF e ano

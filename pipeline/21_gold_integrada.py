@@ -1,6 +1,6 @@
 """Passo 21 (gold) - Tabela integrada: cobertura vacinal x casos de sarampo, por UF e município e ano.
 
-É a tabela que a análise visual (notebooks 12+ e o painel interativo) usa para cruzar as duas
+É a tabela que a análise visual (notebook 12) usa para cruzar as duas
 fontes. Não baixa nem trata nada: só junta tabelas que já estão na gold.
 
 Entrada (tudo em data/gold/):

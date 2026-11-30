@@ -61,6 +61,33 @@ Colunas: `indicador`, `codigo_imunobiologico`, `codigo_uf` (00 = Brasil), `uf`, 
 TOTAL; por isso o Brasil vem da consulta nacional. Metodologia da fonte (nota técnica do
 TabNet): local de aplicação; população-alvo de 1 ano = nascidos vivos do ano anterior.
 
+## `tabnet_doses_uf_mes.csv`
+
+Doses aplicadas por UF e mês, 2007 a 2022, do TabNet "Imunizações - Doses Aplicadas - Brasil"
+(`bd_pni/dpnibr.def`, SI-PNI/CGPNI/SVS/MS). Usada pelo passo 22 no lugar do DPNI do FTP, cujo
+arquivo de 2019 termina em maio.
+
+| | |
+|---|---|
+| Como foi obtida | `python pipeline/utilitarios/consultar_tabnet_doses.py` (Linha = UF, Coluna = Ano/mês, 2007-2022, com filtros de imunobiológico, dose e faixa etária) |
+| Indicadores | `doses_componente_sarampo` (vacinas com componente sarampo, todas as doses e idades); `scr_homens_mulheres` (SCR 70 e 57, à parte a partir de 2017); `scr_d1_1_ano`, `scr_d2_1_ano` e `tetraviral_1_ano` (faixa "1 ano") |
+| Consultado em | 30/11/2026 |
+| Arquivos originais | `fontes/tabnet_dpni_*_2026-11-30.csv` |
+| Conferência | 2007-2016: igual ao DPNI do FTP (passo 13) em todas as UFs e meses; 2017 e 2018: 0,3% e 1,9% acima |
+
+Colunas: `indicador`, `codigo_uf`, `uf`, `ano_mes`, `doses`, `consultado_em`. Célula vazia ou "-"
+no TabNet vira 0.
+
+Arquivos (sha256):
+
+```
+16affc278d224d2b5ef86122aefafcfa928c0a9a73c8741caaaed0e1e9eff7ef  fontes/tabnet_dpni_doses_componente_sarampo_2026-11-30.csv
+835aa18dcc24faca1334ae568f3cbad099d8f311478753bb64932a2897b35347  fontes/tabnet_dpni_scr_homens_mulheres_2026-11-30.csv
+fa81aa8d9b3cb2beb3f9c9ce896cfb014e1858ac56dd9ca7e9b6d1be53e8dcec  fontes/tabnet_dpni_scr_d1_1_ano_2026-11-30.csv
+87e2250b6f136ef31a1656bb2b2ab56afa61e7de5491f1b77d9d1168bcd843be  fontes/tabnet_dpni_scr_d2_1_ano_2026-11-30.csv
+4cb6e1ec758d6d783e0352e2acf46fb0fa802c1510ceb33c4b65be8a6727765c  fontes/tabnet_dpni_tetraviral_1_ano_2026-11-30.csv
+```
+
 ## `divergencias_conhecidas.csv`
 
 Diferenças entre a gold e uma referência que foram analisadas e aceitas, com justificativa.
