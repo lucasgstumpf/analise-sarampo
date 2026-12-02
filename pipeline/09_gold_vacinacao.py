@@ -139,6 +139,11 @@ def municipio_mes(con, dim: pd.DataFrame) -> pd.DataFrame:
                count(DISTINCT codigo_paciente_anonimizado) AS pacientes_unicos
         FROM s WHERE codigo_municipio_paciente IS NOT NULL
         GROUP BY ALL ORDER BY codigo_municipio_paciente, ano_mes""")
+    # Em 02/12/2026 uma execução gravou 1.032 D1 num município-mês com 18 doses (8 + 1.024: um bit
+    # trocado, que não se repetiu). A checagem barra esse tipo de erro em vez de gravá-lo.
+    impossiveis = mun[(mun["doses_d1"] + mun["doses_d2"] > mun["doses"]) | (mun["pacientes_unicos"] > mun["doses"])]
+    if len(impossiveis):
+        raise SystemExit(f"gold_municipio_mes com contagens impossíveis (rode o passo de novo):\n{impossiveis}")
     mun["codigo_municipio"] = pd.to_numeric(mun["codigo_municipio_paciente"])
     return mun.merge(dim, on="codigo_municipio", how="left").drop(columns=["codigo_municipio"])
 

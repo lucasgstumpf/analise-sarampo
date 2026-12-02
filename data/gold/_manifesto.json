@@ -1,14 +1,14 @@
 {
   "camada": "gold",
-  "gerado_em": "2026-12-02T01:34:49+00:00",
+  "gerado_em": "2026-12-02T03:16:37+00:00",
   "parametros": {
     "data_corte": "2026-12-01",
-    "data_corte_explicita": false,
+    "data_corte_explicita": true,
     "ano_inicial_sipni_doses": 2020,
     "ano_populacao_ibge": 2026
   },
   "codigo": {
-    "commit": "b98a6cc023fc6bbd9002e99e1d38bced4569b16d",
+    "commit": "86026bae354dde864fb5c1e2087702b906c58081",
     "alteracoes_locais": true
   },
   "ambiente": {
@@ -141,8 +141,8 @@
     },
     {
       "caminho": "demografia/gold_populacao_municipio_ano.parquet",
-      "bytes": 2040704,
-      "sha256": "6e256eaea77c15d18c98fe716e6badeaf6be9d1d8874dc66334408b9ede3becf",
+      "bytes": 2040686,
+      "sha256": "0e9b94477bfc35c60e52e0293f0de04ab525b7af4f64ed21270c08058038ad8a",
       "linhas": 176264,
       "schema": {
         "ano": "int64",
@@ -163,8 +163,8 @@
     },
     {
       "caminho": "demografia/gold_populacao_uf_ano.parquet",
-      "bytes": 25880,
-      "sha256": "8588467f5ee22924d28bd00ba6cf07c758ae0fd81f415d00c62dda6b2d14775e",
+      "bytes": 25865,
+      "sha256": "d8f4e638de70fa947f366bd10790c8421870830c603f679c78ed17935a181f9d",
       "linhas": 896,
       "schema": {
         "ano": "int64",
@@ -244,12 +244,12 @@
     },
     {
       "caminho": "integrada/gold_integrada_municipio_ano.parquet",
-      "bytes": 1839070,
-      "sha256": "635fa7a02002927d8551dd090bb5e90407cee51c94291549377919fc7cdd8a4f",
+      "bytes": 1839071,
+      "sha256": "e37479e3820b64c42c272ddd5198f63f71be5854eaa90cefc49ff4aaae7b1ddf",
       "linhas": 111402,
       "schema": {
         "ano": "int64",
-        "codigo_municipio": "large_string",
+        "codigo_municipio": "string",
         "codigo_uf": "string",
         "uf": "large_string",
         "regiao": "large_string",
@@ -278,13 +278,13 @@
     },
     {
       "caminho": "integrada/gold_integrada_uf_ano.parquet",
-      "bytes": 50868,
-      "sha256": "637d4723322ea6747af78026471026a1319205c148b415780dea88f54f3cc8f1",
+      "bytes": 50864,
+      "sha256": "d17e2a2c4b587e3b6a700722ad0428b63eee9d089b2dccdce09b74d4809398b4",
       "linhas": 924,
       "schema": {
         "nivel": "large_string",
         "ano": "int64",
-        "codigo_uf": "string",
+        "codigo_uf": "large_string",
         "uf": "large_string",
         "nome_uf": "large_string",
         "regiao": "large_string",
@@ -976,13 +976,13 @@
     },
     {
       "caminho": "vacinacao/gold_qualidade_colunas.csv",
-      "bytes": 2123,
-      "sha256": "82ac7527eef2a677fa98a1d53547ad422395ac22b68090e4115305827692dfd4"
+      "bytes": 2124,
+      "sha256": "84dc32c3c5603be23da2dce17338cab19a732941aa3fb004597d789d709a0eb7"
     },
     {
       "caminho": "vacinacao/gold_qualidade_colunas.parquet",
       "bytes": 6235,
-      "sha256": "b12c5e7269cff19cb04220a3653ba4d38b702eb1fc835c31c01c1d8846fa49f6",
+      "sha256": "e6b7f0dc48f755b3118c674a99c841f7a57383486f2309967506108f92bb234c",
       "linhas": 30,
       "schema": {
         "coluna": "large_string",

@@ -292,7 +292,9 @@ def gravar_silver(con, pasta_partes: Path, pasta_num: Path, destino: Path) -> in
                            WHERE {filtro_n}) n USING (seq)
                 WHERE {filtro_d}
                 ORDER BY d.data_vacinacao NULLS LAST, d.{p} NULLS LAST, d.seq"""
-            for lote in con.execute(consulta).to_arrow_reader(LINHAS_POR_GRUPO):
+            # con.sql(...) entrega o resultado em lotes; con.execute(...).to_arrow_reader() copiava
+            # a fatia inteira para o Python antes (duckdb 2.0) e estourava a memória.
+            for lote in con.sql(consulta).to_arrow_reader(LINHAS_POR_GRUPO):
                 tabela = pa.Table.from_batches([lote])
                 if escritor is None:
                     schema = pa.schema([pa.field(c, TIPOS_PARQUET.get(c, pa.large_string()))
