@@ -35,7 +35,9 @@ COLUNAS_DATA = [
     "data_notificacao", "data_primeiros_sintomas", "data_inicio_exantema", "data_ultima_dose",
     "data_obito", "data_encerramento",
 ]
-COLUNAS_TEXTO = ["sexo"]
+# codigo_agravo e suspeita_diagnostica separam sarampo de rubéola na mesma ficha (EXAN);
+# numero_duplicidade é a marca de duplicidade do próprio SINAN (vazia na maioria das linhas)
+COLUNAS_TEXTO = ["sexo", "codigo_agravo", "suspeita_diagnostica", "numero_duplicidade"]
 
 FAIXAS = [0, 1, 5, 15, 40, 60, 120]
 ROTULOS_FAIXAS = ["<1", "1-4", "5-14", "15-39", "40-59", "60+"]

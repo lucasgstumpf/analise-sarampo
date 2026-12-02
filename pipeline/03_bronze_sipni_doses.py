@@ -1,4 +1,4 @@
-"""Passo 03 (bronze) - Doses individuais de vacinas com sarampo, SI-PNI/RNDS, 2025 em diante.
+"""Passo 03 (bronze) - Doses individuais de vacinas com sarampo, SI-PNI/RNDS, 2020 em diante (config.ANO_INICIAL_SIPNI_DOSES).
 
 Fonte: desde 2020 os dados nominais (anonimizados) do SI-PNI são publicados fora do FTP, em
 .zip mensais com TODOS os imunobiológicos (bucket S3 público do Ministério da Saúde):

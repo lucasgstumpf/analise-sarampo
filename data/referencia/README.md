@@ -88,6 +88,30 @@ fa81aa8d9b3cb2beb3f9c9ce896cfb014e1858ac56dd9ca7e9b6d1be53e8dcec  fontes/tabnet_
 4cb6e1ec758d6d783e0352e2acf46fb0fa802c1510ceb33c4b65be8a6727765c  fontes/tabnet_dpni_tetraviral_1_ano_2026-11-30.csv
 ```
 
+## `tabnet_cobertura_municipio_ano.csv`
+
+Cobertura vacinal oficial por município, 2017 a 2022, do TabNet "Imunizações - Cobertura - Brasil"
+(`bd_pni/cpnibr.def`, SI-PNI/CGPNI/SVS/MS). Usada pelo passo 21 no lugar do CPNI do FTP, que para
+2017-2019 é um retrato antigo (o de 2019 está incompleto).
+
+| | |
+|---|---|
+| Como foi obtida | `python pipeline/utilitarios/consultar_tabnet_municipios.py` (Linha = Município, Coluna = Ano, 2017-2022, sem filtros) |
+| Indicadores | `triplice_viral_d1` (código 021) e `triplice_viral_d2` (código 098) |
+| Consultado em | 30/11/2026 |
+| Arquivos originais | `fontes/tabnet_cpni_municipio_*_2026-11-30.csv` |
+| Conferência | 1994-2016: o CPNI do FTP bate com o TabNet em 100% dos municípios; 2017: difere em 96% deles (mediana de 5,8 p.p.) |
+
+Colunas: `indicador`, `codigo_imunobiologico`, `codigo_municipio`, `ano`, `cobertura_percentual`,
+`consultado_em`. Célula vazia ou "-" no TabNet fica de fora.
+
+Arquivos (sha256):
+
+```
+a27df76b0885720e5d984fda7d053ca821321702b227efd7b422df327c8d7e9d  fontes/tabnet_cpni_municipio_triplice_viral_d1_2026-11-30.csv
+83219033eda8c16d630bbf7adb39f0a4aac3b9612404ffdb2cc975822186a993  fontes/tabnet_cpni_municipio_triplice_viral_d2_2026-11-30.csv
+```
+
 ## `divergencias_conhecidas.csv`
 
 Diferenças entre a gold e uma referência que foram analisadas e aceitas, com justificativa.

@@ -24,7 +24,7 @@ Definições (as mesmas da validação, passo 14):
     meta            = cobertura >= 95% (meta do PNI para sarampo, ligada à imunidade de rebanho)
     defasagens      = cobertura do ano anterior e média dos 3 anos anteriores, para olhar a
                       cobertura "antes" dos casos
-Cobertura municipal: CPNI (1994-2019; D2 só a partir de 2013) e base nominal (2020+). Ela usa o
+Cobertura municipal: CPNI (1994-2016; D2 só a partir de 2013), TabNet (2017-2022) e base nominal (2023+). Ela usa o
 local de aplicação da dose e por isso passa de 100% em muitos municípios: o valor é mantido
 como veio, e o corte visual fica para as figuras.
 População de 2026: ainda não há estimativa; usa a de 2025 (coluna populacao_ano_referencia).
@@ -47,6 +47,7 @@ GOLD_DIR = config.GOLD_INTEGRADA
 META = 95.0
 ANO_INICIO_SINAN = 2007
 ANO_INICIO_COBERTURA = 1994
+ANOS_TABNET = range(2017, 2023)  # cobertura municipal oficial do TabNet, como a série por UF (passo 19)
 ANO_RENDA = 2024  # ano de referência da renda e do Gini (o de 2025 também está no CSV)
 
 
@@ -93,9 +94,11 @@ def casos_municipio() -> pd.DataFrame:
 
 
 def cobertura_municipio() -> pd.DataFrame:
-    """Cobertura D1/D2 por município e ano, 1994-hoje (CPNI até 2019, nominal a partir de 2020)."""
+    """Cobertura D1/D2 por município e ano, 1994-hoje, com as fontes da série por UF (passo 19):
+    CPNI do FTP até 2016, TabNet em 2017-2022 e base nominal a partir de 2023. O CPNI do FTP de
+    2017-2019 é um retrato antigo (em 2017 difere do TabNet em 96% dos municípios; 2019 incompleto)."""
     h = pd.read_parquet(config.GOLD / "sipni_historico" / "gold_hist_cobertura_municipio_ano.parquet")
-    h = h[h["ano"] < 2020]
+    h = h[h["ano"] < ANOS_TABNET.start]
     # Alguns municípios têm mais de uma linha do indicador no mesmo ano: soma doses e população.
     d1 = (h[h["indicador_d1_sarampo"]].groupby(["ano", "codigo_municipio"], as_index=False)
           [["doses_aplicadas", "populacao_alvo"]].sum())
@@ -107,19 +110,23 @@ def cobertura_municipio() -> pd.DataFrame:
         d2[["ano", "codigo_municipio", "cobertura_d2_percentual"]], on=["ano", "codigo_municipio"], how="left")
     hist["fonte_cobertura"] = "SI-PNI agregado (CPNI)"
 
+    t = pd.read_csv(config.RAIZ / "data" / "referencia" / "tabnet_cobertura_municipio_ano.csv",
+                    dtype={"codigo_municipio": str})
+    t = (t[t["ano"].isin(ANOS_TABNET)]
+         .pivot_table(index=["ano", "codigo_municipio"], columns="indicador", values="cobertura_percentual")
+         .rename(columns={"triplice_viral_d1": "cobertura_d1_percentual", "triplice_viral_d2": "cobertura_d2_percentual"})
+         .reset_index().assign(fonte_cobertura="TabNet (cobertura oficial)"))
+    t.columns.name = None
+
     n = pd.read_parquet(config.GOLD_DEMOGRAFIA / "gold_cobertura_nominal_municipio_ano.parquet")
-    n = n[~n["codigo_municipio"].str.endswith("0000")]  # "município ignorado" de cada UF
+    n = n[(n["ano"] > ANOS_TABNET.stop - 1) & ~n["codigo_municipio"].str.endswith("0000")]  # 0000 = ignorado
     n = n[["ano", "codigo_municipio", "cobertura_d1_percentual", "cobertura_d2_percentual"]].assign(
         fonte_cobertura="SI-PNI/RNDS nominal + SINASC")
-    cob = pd.concat([hist, n], ignore_index=True)
+    cob = pd.concat([hist, t, n], ignore_index=True)
     cob["codigo_municipio"] = cob["codigo_municipio"].astype("string")
     for c in ["cobertura_d1_percentual", "cobertura_d2_percentual"]:
         cob[c] = cob[c].round(2)
-    # Ressalvas conhecidas: CPNI de 2019 incompleto (SI-PNI agregado descontinuado no meio do ano);
-    # nominal de 2020 ~14 p.p. abaixo do TabNet (base nominal ainda não cobria todo o país).
     cob["observacao_cobertura"] = pd.Series(pd.NA, index=cob.index, dtype="string")
-    cob.loc[cob["ano"] == 2019, "observacao_cobertura"] = "2019 incompleto no SI-PNI agregado"
-    cob.loc[cob["ano"] == 2020, "observacao_cobertura"] = "2020 nominal subestima (~14 p.p. abaixo do TabNet)"
     cob.loc[cob["ano"] == config.DATA_CORTE.year, "observacao_cobertura"] = "ano parcial"
     return cob
 

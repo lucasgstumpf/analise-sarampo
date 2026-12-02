@@ -33,6 +33,7 @@ pipeline/
 └── utilitarios/
     ├── consultar_tabnet.py        cobertura oficial do TabNet por UF e ano (referência do passo 19)
     ├── consultar_tabnet_doses.py  doses do TabNet por UF e mês, 2007-2022 (referência do passo 22)
+    ├── consultar_tabnet_municipios.py  cobertura do TabNet por município, 2017-2022 (referência do passo 21)
     ├── migrar_estrutura_antiga.py move os dados da estrutura antiga para a nova (uma vez só)
     ├── filtrar_mes_manual.py      filtra para sarampo um mês do SI-PNI baixado à mão
     └── ver_primeiras_linhas.py    espia as primeiras linhas de um CSV bruto do SI-PNI
@@ -216,12 +217,15 @@ UF e Brasil, 1990-hoje: tabela oficial do MS até 2006 (o SINAN do FTP começa e
 depois, com as colunas oficiais ao lado em todos os anos.
 
 **Passo 21, `data/gold/integrada/`**: junta cobertura, casos e população numa tabela só, base
-da análise visual (notebook 12). Não lê bronze nem silver, só a gold.
+da análise visual (notebook 12). Não lê bronze nem silver: lê a gold e a referência
+`data/referencia/tabnet_cobertura_municipio_ano.csv` (cobertura oficial por município, 2017-2022,
+gerada por `utilitarios/consultar_tabnet_municipios.py`). O CPNI do FTP de 2017-2019 é um retrato
+antigo: em 2017 difere do TabNet em 96% dos municípios, e o de 2019 está incompleto.
 
 | Tabela | Granularidade |
 |---|---|
 | `gold_integrada_uf_ano` | nível (Brasil/UF) x ano, 1994-hoje: população, cobertura D1/D2, abandono, meta (≥ 95%), cobertura D1 do ano anterior e média dos 3 anos anteriores, casos, óbitos, incidência por 100 mil, e o resumo municipal (municípios na meta e com caso) |
-| `gold_integrada_municipio_ano` | município x ano, 2007-hoje (anos com SINAN): as mesmas colunas, com cobertura do CPNI até 2019 e nominal depois (coluna `observacao_cobertura` marca 2019 incompleto, 2020 subestimado e o ano parcial) |
+| `gold_integrada_municipio_ano` | município x ano, 2007-hoje (anos com SINAN): as mesmas colunas, com cobertura do CPNI até 2016, do TabNet em 2017-2022 e nominal depois, as mesmas fontes da série por UF (coluna `observacao_cobertura` marca o ano parcial) |
 | `gold_perfil_social_uf` | uma linha por UF: região, renda per capita e Gini (PNAD 2024) e votos no 2º turno de 2022 (TSE), de `data/referencia/` |
 
 Caso confirmado e UF/município do caso seguem a mesma regra do passo 14 (residência; notificação
