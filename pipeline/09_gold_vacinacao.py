@@ -46,6 +46,7 @@ Uso:   python pipeline/09_gold_vacinacao.py
 
 import json
 import shutil
+from functools import partial
 
 import duckdb
 import numpy as np
@@ -54,6 +55,7 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 
 import config
+from comum.gold import salvar_tabela
 
 SILVER = config.SILVER_SIPNI_DOSES / "vacinacao_sarampo_sipni.parquet"
 DIM_MUNICIPIOS = config.SILVER_SIPNI_DOSES / "dim_municipios.csv"
@@ -61,15 +63,21 @@ RESUMO_PROCESSAMENTO = config.SILVER_SIPNI_DOSES_AUDITORIA / "processamento_resu
 GOLD_DIR = config.GOLD_VACINACAO
 TMP_DIR = config.DUCKDB_TMP / "09"
 
-# Dose como aparece no cartão: o número da descrição; quando a descrição é só "Dose" (sem
-# número), a ordem da dose do paciente na janela (até 3); reforços/adicionais ficam à parte.
-DOSE_GRUPO = """
+# Dose como aparece no cartão: o número da descrição (dose_numero da silver ou, para os
+# rótulos que o passo 07 não mapeava, como "5ª Dose", "3ª Dose Fracionada" e "1ª Dose
+# Revacinação Dobrada", o "Nª Dose" do começo da descrição); quando a descrição é só "Dose"
+# (sem número), a ordem da dose do paciente na janela; reforços/adicionais ficam à parte.
+_NUMERO_DESCRICAO = ("coalesce(dose_numero::INTEGER, "
+                     "TRY_CAST(regexp_extract(descricao_dose_vacina, '^(\\d+)ª Dose', 1) AS INTEGER))")
+_NUMERO = f"coalesce({_NUMERO_DESCRICAO}, least(ordem_dose_paciente, 3))"
+DOSE_GRUPO = f"""
     CASE
         WHEN coalesce(regexp_matches(descricao_dose_vacina, 'Refor|Adicional|Revacina'), false)
-             AND dose_numero IS NULL THEN 'Reforço/adicional'
-        ELSE CASE coalesce(dose_numero::INTEGER, least(ordem_dose_paciente, 3))
-            WHEN 0 THEN 'Dose zero' WHEN 1 THEN '1ª dose' WHEN 2 THEN '2ª dose'
-            WHEN 3 THEN '3ª dose ou mais' WHEN 4 THEN '3ª dose ou mais' END
+             AND {_NUMERO_DESCRICAO} IS NULL THEN 'Reforço/adicional'
+        WHEN {_NUMERO} = 0 THEN 'Dose zero'
+        WHEN {_NUMERO} = 1 THEN '1ª dose'
+        WHEN {_NUMERO} = 2 THEN '2ª dose'
+        WHEN {_NUMERO} >= 3 THEN '3ª dose ou mais'
     END"""
 # pd.cut(atraso, [-1, 0, 7, 30, 90, inf]): intervalos fechados à direita.
 FAIXA_ATRASO = """
@@ -119,13 +127,8 @@ def contar(con, colunas: list[str], dropna: bool = False, origem: str = "s") -> 
     return consulta(con, f"SELECT {chaves}, count(*) AS doses FROM {origem} {filtro} GROUP BY ALL ORDER BY {ordem}")
 
 
-def salvar(nome: str, tabela: pd.DataFrame) -> None:
-    """Grava a tabela em GOLD_DIR como .parquet (zstd) e .csv (UTF-8)."""
-    tabela = tabela.reset_index(drop=True)
-    tabela.to_parquet(GOLD_DIR / f"{nome}.parquet", index=False, compression="zstd")
-    tabela.to_csv(GOLD_DIR / f"{nome}.csv", index=False, encoding="utf-8", lineterminator="\n")
-    print(f"{nome}: {len(tabela):,} linhas", flush=True)
-
+# .parquet + .csv, gravação atômica (comum/gold.py)
+salvar = partial(salvar_tabela, GOLD_DIR)
 
 def municipio_mes(con, dim: pd.DataFrame) -> pd.DataFrame:
     mun = consulta(con, """

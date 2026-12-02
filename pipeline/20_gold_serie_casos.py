@@ -26,6 +26,7 @@ import json
 import pandas as pd
 
 import config
+from comum.gold import salvar_tabela
 
 validacao = importlib.import_module("14_gold_validacao")
 GOLD_DIR = config.GOLD / "sinan"
@@ -57,13 +58,9 @@ def main() -> None:
     serie["nivel_ordem"] = serie["nivel"].map({"brasil": 0, "uf": 1})
     serie = serie.sort_values(["nivel_ordem", "codigo", "ano"]).drop(columns="nivel_ordem").reset_index(drop=True)
 
-    GOLD_DIR.mkdir(parents=True, exist_ok=True)
-    nome = "gold_serie_casos_obitos_uf_ano"
-    serie.to_parquet(GOLD_DIR / f"{nome}.parquet", index=False, compression="zstd")
-    serie.to_csv(GOLD_DIR / f"{nome}.csv", index=False, encoding="utf-8", lineterminator="\n")
     br = serie[serie["nivel"] == "brasil"].set_index("ano")[["casos_confirmados", "obitos", "fonte"]]
     print(br.to_string())
-    print(f"{nome}: {len(serie):,} linhas")
+    salvar_tabela(GOLD_DIR, "gold_serie_casos_obitos_uf_ano", serie)
 
 
 if __name__ == "__main__":

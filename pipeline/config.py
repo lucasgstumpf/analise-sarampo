@@ -25,6 +25,9 @@ DADOS = Path(os.environ.get("SARAMPO_DADOS_DIR") or RAIZ / "data")
 BRONZE = DADOS / "bronze"
 SILVER = DADOS / "silver"
 GOLD = DADOS / "gold"
+# Referências oficiais versionadas (MS, TabNet, IBGE, TSE). Com SARAMPO_DADOS_DIR apontando para
+# outra pasta sem elas, continuam as do repositório.
+REFERENCIA = DADOS / "referencia" if (DADOS / "referencia").exists() else RAIZ / "data" / "referencia"
 
 # ---------------------------------------------------------------- bronze
 BRONZE_SINAN = BRONZE / "sinan_sarampo"          # .dbc, .dbf e .csv (colunas originais) por ano
@@ -32,7 +35,6 @@ BRONZE_SIPNI_HISTORICO = BRONZE / "sipni_historico"  # .dbf e .csv de CPNI/DPNI 
 BRONZE_SIPNI_DOSES = BRONZE / "sipni_doses"      # CSVs mensais (2025+) já filtrados para sarampo
 BRONZE_SIPNI_DOSES_AUDITORIA = BRONZE_SIPNI_DOSES / "_auditoria"  # manifesto.json + log
 BRONZE_SIPNI_PERFIL_BRUTO = BRONZE_SIPNI_DOSES / "_perfil_bruto"  # todas as vacinas: contagem e perfil das colunas
-BRONZE_SIPNI_MANUAL = BRONZE / "sipni_manual"    # bases baixadas à mão (ex.: jan/2026, notebooks 02-04)
 BRONZE_IBGE = BRONZE / "ibge"                    # malhas GeoJSON, lista de UFs e população (SIDRA)
 BRONZE_SINASC = BRONZE / "sinasc"                # nascidos vivos (.dbc), denominador da cobertura vacinal
 BRONZE_POPULACAO = BRONZE / "populacao"          # estimativas de população do DATASUS (IBGE/POP e POPSVS)
@@ -77,8 +79,8 @@ ANOS_SIPNI_HISTORICO = [f"{a:02d}" for a in range(94, 100)] + [f"{a:02d}" for a 
 
 # SI-PNI nominal (S3): de jan/ANO_INICIAL até o mês corrente. Meses ainda não publicados ficam
 # registrados como "nao_publicado" no manifesto e são tentados de novo na próxima execução.
-# O DATASUS publica desde jan/2020; o padrão é 2025 porque 2020-2024 somam ~120-150 GB de
-# download. Para trazer a série inteira: SARAMPO_ANO_INICIAL_SIPNI_DOSES=2020.
+# O DATASUS publica desde jan/2020, e o padrão é a série inteira (2020-2024 somam ~120-150 GB
+# de download). Para baixar menos: SARAMPO_ANO_INICIAL_SIPNI_DOSES=2025, por exemplo.
 ANO_INICIAL_SIPNI_DOSES = int(os.environ.get("SARAMPO_ANO_INICIAL_SIPNI_DOSES", "2020"))
 PERIODO_SIPNI_DOSES = [
     (ano, mes) for ano in range(ANO_INICIAL_SIPNI_DOSES, _HOJE.year + 1) for mes in range(1, 13)
@@ -88,12 +90,12 @@ ANO_FINAL_SIPNI_DOSES = _HOJE.year
 
 MESES_ABREV = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
 
-# IBGE/SIDRA tabela 6579 (população estimada por município): ano fixo, e não "o último",
-# para que baixar de novo traga o mesmo dado.
 # Limite de memória do duckdb (passos 07, 09 e 13); acima disso ele usa o disco.
 DUCKDB_MEMORIA = os.environ.get("SARAMPO_DUCKDB_MEMORIA") or "3GB"
 # Onde o duckdb grava o que não cabe na memória (precisa de alguns GB livres em disco).
 DUCKDB_TMP = Path(os.environ.get("SARAMPO_DUCKDB_TMP") or DADOS / "_duckdb_tmp")
+# IBGE/SIDRA tabela 6579 (população estimada por município): ano fixo, e não "o último",
+# para que baixar de novo traga o mesmo dado.
 ANO_POPULACAO_IBGE = int(os.environ.get("SARAMPO_ANO_POPULACAO_IBGE", "2026"))
 
 # Leitura dos CSVs grandes em pedaços (linhas por chunk).

@@ -56,9 +56,12 @@ Sem a variável, vale a data de hoje, e o executor avisa.
 
 ```powershell
 python pipeline\executar_pipeline.py --listar
+python -m unittest discover -s pipeline\testes
 ```
 
-Devem aparecer os passos 01 a 14.
+Devem aparecer os passos 01 a 22, e os testes das regras críticas (idade do SINAN, grupo da
+dose, indicador do CPNI, numerador e população-alvo da cobertura, indicadores da tabela
+integrada, tolerância da validação) devem terminar em `OK`. Eles não precisam dos dados.
 
 ## 5. Preparar a pasta temporária dos downloads grandes
 

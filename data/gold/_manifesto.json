@@ -1,53 +1,67 @@
 {
   "camada": "gold",
-  "gerado_em": "2026-11-30T11:34:06+00:00",
+  "gerado_em": "2026-12-02T01:34:49+00:00",
   "parametros": {
-    "data_corte": "2026-11-30",
+    "data_corte": "2026-12-01",
     "data_corte_explicita": false,
     "ano_inicial_sipni_doses": 2020,
     "ano_populacao_ibge": 2026
   },
   "codigo": {
-    "commit": "c419a9c7d01a948698d17b188ec51a4d32ac28a0",
-    "alteracoes_locais": false
+    "commit": "b98a6cc023fc6bbd9002e99e1d38bced4569b16d",
+    "alteracoes_locais": true
   },
   "ambiente": {
     "python": "3.14.10",
     "sistema": "Linux x86_64",
     "pacotes": {
-      "pandas": "3.1.1",
-      "numpy": "2.5.5",
+      "pandas": "3.0.5",
+      "numpy": "2.5.2",
       "pyarrow": "26.0.1",
       "dbfread": "2.0.7",
-      "duckdb": "2.0.1",
+      "duckdb": "2.0.0",
       "numba": "0.68.1"
     },
     "conversor_dbc": "comum/dbc_rapido.py (numba)"
   },
   "arquivos": [
     {
+      "caminho": "demografia/gold_cobertura_nominal_municipio_ano.csv",
+      "bytes": 3067437,
+      "sha256": "6fc324791a0b9f32c8e0ba6cd38c3f5b95d56b129c88a87e8bc9f14eabb3fc5b"
+    },
+    {
       "caminho": "demografia/gold_cobertura_nominal_municipio_ano.parquet",
-      "bytes": 440615,
-      "sha256": "0786ff946bcbc37d3ffb6556562cdb8339fd04ce8be1d22f04090910f7b8fb3e",
-      "linhas": 39098,
+      "bytes": 736885,
+      "sha256": "9a65b8068899887758d47527b807eb4654ff302d8058cfeb9b415d5b8567b531",
+      "linhas": 39097,
       "schema": {
         "ano": "int64",
         "codigo_municipio": "string",
         "codigo_uf": "string",
         "doses_d1": "int64",
         "doses_d2": "int64",
+        "criancas_d1": "int64",
+        "criancas_d2": "int64",
         "populacao_alvo": "double",
         "cobertura_d1_percentual": "double",
         "cobertura_d2_percentual": "double",
+        "cobertura_criancas_d1_percentual": "double",
+        "cobertura_criancas_d2_percentual": "double",
         "ano_sinasc_populacao_alvo": "int64",
         "situacao_sinasc": "large_string",
         "meses_com_dados": "int64"
       }
     },
     {
+      "caminho": "demografia/gold_cobertura_nominal_uf_ano.csv",
+      "bytes": 17224,
+      "sha256": "e2974ff7aa17a639e102dbc818570aeeff12b65109efc50e3c67c653f2e4151b"
+    },
+    {
       "caminho": "demografia/gold_cobertura_nominal_uf_ano.parquet",
-      "bytes": 12100,
-      "sha256": "e23a7b6be1d741576ad5992dd63683a8cda33ec17b259f05880fa152f8c84b38",
+      "bytes": 18401,
+      "sha256": "29997499649e9bfdf364eebbbdd7304cdc2f80022077a23df885b4c76de63cbc",
       "linhas": 196,
       "schema": {
         "ano": "int64",
@@ -55,13 +69,39 @@
         "uf": "large_string",
         "doses_d1": "int64",
         "doses_d2": "int64",
+        "criancas_d1": "int64",
+        "criancas_d2": "int64",
         "populacao_alvo": "double",
         "cobertura_d1_percentual": "double",
         "cobertura_d2_percentual": "double",
+        "cobertura_criancas_d1_percentual": "double",
+        "cobertura_criancas_d2_percentual": "double",
         "ano_sinasc_populacao_alvo": "int64",
         "situacao_sinasc": "large_string",
         "meses_com_dados": "int64"
       }
+    },
+    {
+      "caminho": "demografia/gold_doses_d1_d2_nominal_uf_mes.csv",
+      "bytes": 46099,
+      "sha256": "013ebeee6b8fd4ec8c7f00a1fffd228ec7789323a800f3914ae0e444f6e8e64b"
+    },
+    {
+      "caminho": "demografia/gold_doses_d1_d2_nominal_uf_mes.parquet",
+      "bytes": 17103,
+      "sha256": "22eaef0a05de2fdf33a7db03a586cee6bd57aa1200f46d131a10f45ed8712218",
+      "linhas": 2187,
+      "schema": {
+        "ano_mes": "large_string",
+        "codigo_uf": "large_string",
+        "doses_d1": "int64",
+        "doses_d2": "int64"
+      }
+    },
+    {
+      "caminho": "demografia/gold_nascidos_vivos_municipio_ano.csv",
+      "bytes": 5383898,
+      "sha256": "8ddc4d2ce65cb510fc8191908bb3d10c87c4a9622681c2ebe78a3efc9aa08498"
     },
     {
       "caminho": "demografia/gold_nascidos_vivos_municipio_ano.parquet",
@@ -77,6 +117,11 @@
       }
     },
     {
+      "caminho": "demografia/gold_nascidos_vivos_uf_ano.csv",
+      "bytes": 26271,
+      "sha256": "dcb1d8daf46db8812b49344d3739cd9014181cde4a18f93ebbd27f8f57e0bedd"
+    },
+    {
       "caminho": "demografia/gold_nascidos_vivos_uf_ano.parquet",
       "bytes": 7415,
       "sha256": "3d63700078bc12aed7a01b572b14e59d3c6c5a1a30ae623bb3f25477dd5717b6",
@@ -90,10 +135,15 @@
       }
     },
     {
+      "caminho": "demografia/gold_populacao_municipio_ano.csv",
+      "bytes": 11189061,
+      "sha256": "c6bd3738e428a0338a42d8dd45e0d37380f36fa55f8b0703301c28fc6bfff0ad"
+    },
+    {
       "caminho": "demografia/gold_populacao_municipio_ano.parquet",
-      "bytes": 2400236,
-      "sha256": "9f5d25f601bf8a1534e20948f1af651f0c6219ab20c4189889032dec4359f5f7",
-      "linhas": 239603,
+      "bytes": 2040704,
+      "sha256": "6e256eaea77c15d18c98fe716e6badeaf6be9d1d8874dc66334408b9ede3becf",
+      "linhas": 176264,
       "schema": {
         "ano": "int64",
         "codigo_municipio": "large_string",
@@ -107,10 +157,15 @@
       }
     },
     {
+      "caminho": "demografia/gold_populacao_uf_ano.csv",
+      "bytes": 65027,
+      "sha256": "704434001c5b57f3eb56d08da597b78a561f9dd26325ecb43c1c4ae6fd89d123"
+    },
+    {
       "caminho": "demografia/gold_populacao_uf_ano.parquet",
-      "bytes": 30092,
-      "sha256": "9612c28d05eec9e0842ec5feed2955631e312de4b8085f3c05d5c9db2e485a6e",
-      "linhas": 1287,
+      "bytes": 25880,
+      "sha256": "8588467f5ee22924d28bd00ba6cf07c758ae0fd81f415d00c62dda6b2d14775e",
+      "linhas": 896,
       "schema": {
         "ano": "int64",
         "fonte": "large_string",
@@ -124,10 +179,15 @@
       }
     },
     {
+      "caminho": "demografia/gold_serie_cobertura_uf_ano.csv",
+      "bytes": 80388,
+      "sha256": "85d4d4ef38e8e6f78e8e0f74eb4e31e996de11e723d5ab7a75e613c8ff59a724"
+    },
+    {
       "caminho": "demografia/gold_serie_cobertura_uf_ano.parquet",
-      "bytes": 18994,
-      "sha256": "6f7c0b4967e46329cafcbac9261d49a32d934aff8eff7ca82ca70122272b3f8a",
-      "linhas": 1295,
+      "bytes": 18850,
+      "sha256": "19e52e8c732999c686999568ba99111b7b2550972fba64ebd3af323c99bc3c86",
+      "linhas": 1300,
       "schema": {
         "ano": "int64",
         "dose": "large_string",
@@ -160,14 +220,32 @@
       "sha256": "7ca1368dea3af83cba1af84ae8a7e88f1173c97586831d086cc8b3c1ba9c6596"
     },
     {
+      "caminho": "integrada/gold_casos_municipio_mes.csv",
+      "bytes": 68209,
+      "sha256": "361f0ab8a791b47ed48c3f00699e22c8cf4ab4593dbee4e7d53dc0a9c12a6779"
+    },
+    {
+      "caminho": "integrada/gold_casos_municipio_mes.parquet",
+      "bytes": 15705,
+      "sha256": "5135d9e1609b38a877b72c47998c5847a9c6b848edf6352facff91b11c4cd0c3",
+      "linhas": 3046,
+      "schema": {
+        "ano_mes": "large_string",
+        "codigo_uf": "large_string",
+        "codigo_municipio": "large_string",
+        "casos_confirmados": "int64",
+        "casos_pelo_inicio_sintomas": "int64"
+      }
+    },
+    {
       "caminho": "integrada/gold_integrada_municipio_ano.csv",
-      "bytes": 13741275,
-      "sha256": "f55dea3b2e0c3395f4c22cc6d1a4d63154d5f20d6c6b84cf31196e405ce3a8f2"
+      "bytes": 13307685,
+      "sha256": "edb69f9289e266ce99da2386188933a9cc8f623e7cef1a384dd24d023f44a737"
     },
     {
       "caminho": "integrada/gold_integrada_municipio_ano.parquet",
-      "bytes": 1857351,
-      "sha256": "bc62d9048c59d1bfa9bdfc0768b4e98e5f84988b210f2def11b5babecd176f3c",
+      "bytes": 1839070,
+      "sha256": "635fa7a02002927d8551dd090bb5e90407cee51c94291549377919fc7cdd8a4f",
       "linhas": 111402,
       "schema": {
         "ano": "int64",
@@ -195,14 +273,14 @@
     },
     {
       "caminho": "integrada/gold_integrada_uf_ano.csv",
-      "bytes": 151034,
-      "sha256": "53ad8a139acec16ad2d9f8b673e643aa5434dd70ddee5ca7ab9282ce54235c5f"
+      "bytes": 154429,
+      "sha256": "eb02dd8d99c4ef9379280114b536aaea1e993471f2301e6dacea60c79ec03325"
     },
     {
       "caminho": "integrada/gold_integrada_uf_ano.parquet",
-      "bytes": 50779,
-      "sha256": "11e16a1efe7f35ef1ea9c63a39c9d887e9d349986bed015ca40f18a770236228",
-      "linhas": 899,
+      "bytes": 50868,
+      "sha256": "637d4723322ea6747af78026471026a1319205c148b415780dea88f54f3cc8f1",
+      "linhas": 924,
       "schema": {
         "nivel": "large_string",
         "ano": "int64",
@@ -236,6 +314,41 @@
       }
     },
     {
+      "caminho": "integrada/gold_integrada_uf_mes.csv",
+      "bytes": 944848,
+      "sha256": "e1f55dd3bd8aff262e1107cdfe9551c97010d359e098ebf3ba8fb117e4575b14"
+    },
+    {
+      "caminho": "integrada/gold_integrada_uf_mes.parquet",
+      "bytes": 197556,
+      "sha256": "4765a30b6f77054950f11509516e257fd6682203e363ad420b29f957e2aa3bcd",
+      "linhas": 6636,
+      "schema": {
+        "nivel": "large_string",
+        "ano_mes": "string",
+        "ano": "int64",
+        "mes": "int64",
+        "codigo_uf": "string",
+        "uf": "large_string",
+        "nome_uf": "large_string",
+        "regiao": "large_string",
+        "populacao_total": "int64",
+        "casos_confirmados": "double",
+        "incidencia_100mil": "double",
+        "doses_aplicadas": "int64",
+        "doses_por_mil_hab": "double",
+        "fonte_doses": "large_string",
+        "doses_d1_1_ano_mes": "int64",
+        "doses_d2_1_ano_mes": "int64",
+        "doses_d1_1_ano_12_meses": "double",
+        "cobertura_d1_movel_12m": "double",
+        "doses_d2_1_ano_12_meses": "double",
+        "cobertura_d2_movel_12m": "double",
+        "fonte_cobertura": "large_string",
+        "observacao": "large_string"
+      }
+    },
+    {
       "caminho": "integrada/gold_perfil_social_uf.csv",
       "bytes": 1574,
       "sha256": "86ac51d3cd690a6a7f2fd2272b9e235937aa8483cd0429e96029a4f491486d11"
@@ -243,7 +356,7 @@
     {
       "caminho": "integrada/gold_perfil_social_uf.parquet",
       "bytes": 7110,
-      "sha256": "b704251f1a3d9c71b1c41300cd9f1f6aee165840ecbfb5e6d008a70a58a7ee6a",
+      "sha256": "021af60e760a6e397e861e51be6a03ec946f490b368a4c96ea52f254c10f9feb",
       "linhas": 27,
       "schema": {
         "codigo_uf": "large_string",
@@ -256,6 +369,11 @@
         "pct_lula_2022": "double",
         "pct_bolsonaro_2022": "double"
       }
+    },
+    {
+      "caminho": "sinan/gold_serie_casos_obitos_uf_ano.csv",
+      "bytes": 44575,
+      "sha256": "0bc2db7b4787f61bbc31e9b51b0d64409d78e31691a10fcc17b6615e873cefef"
     },
     {
       "caminho": "sinan/gold_serie_casos_obitos_uf_ano.parquet",
@@ -274,9 +392,14 @@
       }
     },
     {
+      "caminho": "sinan/gold_sinan_notificacoes.csv",
+      "bytes": 36223391,
+      "sha256": "594b04d6f0c209a8a656e2396c53cb26ccc6adb33a6219b9c05fb4d0a8e4dc42"
+    },
+    {
       "caminho": "sinan/gold_sinan_notificacoes.parquet",
-      "bytes": 3969871,
-      "sha256": "785418cf501d957b2c1bb8cbd40534324d0b0072ea3a57127afecdb8d70edbd0",
+      "bytes": 3995824,
+      "sha256": "472d6af7f288fbc6b81a499d69b62f47b719ab3685c334075905cb7bcb30c2da",
       "linhas": 255858,
       "schema": {
         "ano_arquivo": "int64",
@@ -310,9 +433,17 @@
         "data_obito": "timestamp[us]",
         "data_encerramento": "timestamp[us]",
         "sexo": "large_string",
+        "codigo_agravo": "large_string",
+        "suspeita_diagnostica": "large_string",
+        "numero_duplicidade": "large_string",
         "idade_anos": "double",
         "faixa_etaria": "large_string"
       }
+    },
+    {
+      "caminho": "sinan/gold_sinan_qualidade_colunas.csv",
+      "bytes": 67772,
+      "sha256": "0d1c1d810db072acdc029c63f01f03fc37a77557f31d8cd2e6375f6bbc0dab45"
     },
     {
       "caminho": "sinan/gold_sinan_qualidade_colunas.parquet",
@@ -326,10 +457,15 @@
       }
     },
     {
+      "caminho": "sipni_historico/gold_hist_cobertura_d1_uf_ano.csv",
+      "bytes": 38622,
+      "sha256": "defcac0778ef6ecd8c74f24b892a2dd727255f23b433910d60ff3d6d314530d8"
+    },
+    {
       "caminho": "sipni_historico/gold_hist_cobertura_d1_uf_ano.parquet",
-      "bytes": 14134,
-      "sha256": "89151cdda2dbc74c5a318fb35ba9fbaad9de799b9200c8e0f09205fb8f8fb547",
-      "linhas": 707,
+      "bytes": 13922,
+      "sha256": "d348d805f3fe46c9b6a5171a2e71d366089ccc7b9be93c2292d6f4857abae49a",
+      "linhas": 712,
       "schema": {
         "ano": "int64",
         "codigo_uf": "large_string",
@@ -341,9 +477,14 @@
       }
     },
     {
+      "caminho": "sipni_historico/gold_hist_cobertura_municipio_ano.csv",
+      "bytes": 16173212,
+      "sha256": "b71643bb8c8ca62b7fd197d67f8221d5558dd753d79f3dce37656f2eb6905237"
+    },
+    {
       "caminho": "sipni_historico/gold_hist_cobertura_municipio_ano.parquet",
-      "bytes": 1671070,
-      "sha256": "f6279e9573073871f96e22377709742cc93868f45246959a9aaae8b4ef17073c",
+      "bytes": 1663216,
+      "sha256": "c9f35e8c7318cbba691c3bdfc1cc4658ad8df10e6c6671ff63604cbc6d48725b",
       "linhas": 244103,
       "schema": {
         "ano": "int64",
@@ -358,6 +499,11 @@
         "cobertura_vacinal_percentual": "double",
         "indicador_d1_sarampo": "bool"
       }
+    },
+    {
+      "caminho": "sipni_historico/gold_hist_doses_municipio_ano.csv",
+      "bytes": 52056082,
+      "sha256": "3d0becc16a404be02ad3cbb8c87024b94dcc480dce69f0f715e9215c82b0038a"
     },
     {
       "caminho": "sipni_historico/gold_hist_doses_municipio_ano.parquet",
@@ -377,6 +523,11 @@
       }
     },
     {
+      "caminho": "sipni_historico/gold_hist_doses_uf_mes.csv",
+      "bytes": 356570,
+      "sha256": "7296876cdf7fe242cf148ba8cfbde181d83bcffbfcd20c71904c5fcc91f0bd04"
+    },
+    {
       "caminho": "sipni_historico/gold_hist_doses_uf_mes.parquet",
       "bytes": 41249,
       "sha256": "8fb7adf684c016552f9496638169bb2025b8b9db7d814301a371315f001a0952",
@@ -390,6 +541,11 @@
       }
     },
     {
+      "caminho": "sipni_historico/gold_serie_anual_doses_uf.csv",
+      "bytes": 113944,
+      "sha256": "7d69816ced713a0e8e3aa5f18a0d9279705bf4f503ecfc91026bc2fd49e00cb7"
+    },
+    {
       "caminho": "sipni_historico/gold_serie_anual_doses_uf.parquet",
       "bytes": 13816,
       "sha256": "fd82c4afb2ddfa6522964bfd1fa560da509cdfc92d424319e11d34da51c4e391",
@@ -401,6 +557,11 @@
         "doses_aplicadas": "int64",
         "fonte": "large_string"
       }
+    },
+    {
+      "caminho": "sipni_historico/gold_serie_fontes.csv",
+      "bytes": 2501,
+      "sha256": "5534b31550c6eec4ad26b1b35f41e99abeb125b362199e486cb3351d66c797b8"
     },
     {
       "caminho": "sipni_historico/gold_serie_fontes.parquet",
@@ -417,6 +578,11 @@
       }
     },
     {
+      "caminho": "sipni_todas_vacinas/gold_imunobiologicos_mes.csv",
+      "bytes": 567082,
+      "sha256": "5398efa1885dbbd146feaf18143fc816f033a8b61c602b76a13e5b79ea42b467"
+    },
+    {
       "caminho": "sipni_todas_vacinas/gold_imunobiologicos_mes.parquet",
       "bytes": 44523,
       "sha256": "ff70218dc3a7fcee1dbd8ee528a953c120c257feb369c5353f131567a28090df",
@@ -428,6 +594,11 @@
         "contem_sarampo": "bool",
         "doses": "int64"
       }
+    },
+    {
+      "caminho": "sipni_todas_vacinas/gold_perfil_colunas_bruto.csv",
+      "bytes": 416281,
+      "sha256": "77074a75d19d7cac325337ee3970eb6c2bd0e10b0c196755d5d2d8c12239626c"
     },
     {
       "caminho": "sipni_todas_vacinas/gold_perfil_colunas_bruto.parquet",
@@ -463,6 +634,11 @@
       }
     },
     {
+      "caminho": "vacinacao/gold_atraso_dias.csv",
+      "bytes": 23492,
+      "sha256": "c62b2092cf56acc91e68ff6bae086ceb76f8e34981df4078bbf563edd16c2118"
+    },
+    {
       "caminho": "vacinacao/gold_atraso_dias.parquet",
       "bytes": 18646,
       "sha256": "b01af447dc4eb0ff0337080173b388e23b55ebb743dd39beba7ade520c311655",
@@ -471,6 +647,11 @@
         "atraso_registro_dias": "int32",
         "doses": "int64"
       }
+    },
+    {
+      "caminho": "vacinacao/gold_atraso_registro.csv",
+      "bytes": 212715,
+      "sha256": "80ee73a3ec49a9c4318aec8de1608bf7c81c2d35b0469e59de40f9bdbd5c7e51"
     },
     {
       "caminho": "vacinacao/gold_atraso_registro.parquet",
@@ -485,6 +666,11 @@
       }
     },
     {
+      "caminho": "vacinacao/gold_categoria_atendimento.csv",
+      "bytes": 41595,
+      "sha256": "6da7b0c6e46ce70ca0e6f41418f65cc5ad8186a627fcedbaf8e74ff7517576a4"
+    },
+    {
       "caminho": "vacinacao/gold_categoria_atendimento.parquet",
       "bytes": 6890,
       "sha256": "47f2060f2b48fcc15801ed0133be21bd92c17edb4aced40b125473ab8c4da6d7",
@@ -494,6 +680,11 @@
         "categoria_atendimento": "large_string",
         "doses": "int64"
       }
+    },
+    {
+      "caminho": "vacinacao/gold_coorte_criancas_municipio.csv",
+      "bytes": 214365,
+      "sha256": "9da853a5c4c48e47e48789390bfc54fffe110d9dd0408e27516b09bfc2357213"
     },
     {
       "caminho": "vacinacao/gold_coorte_criancas_municipio.parquet",
@@ -510,6 +701,11 @@
       }
     },
     {
+      "caminho": "vacinacao/gold_dose_descricao_ordem.csv",
+      "bytes": 149029,
+      "sha256": "035a95262295aa4e795e168eef8a36e4a012e831f1de0367ddbc26bd1be7be97"
+    },
+    {
       "caminho": "vacinacao/gold_dose_descricao_ordem.parquet",
       "bytes": 16859,
       "sha256": "96e9c649ca586c833675c0ac2490538cfab5a4a85e717d714d86031624ee0e78",
@@ -522,9 +718,14 @@
       }
     },
     {
+      "caminho": "vacinacao/gold_doses_dia.csv",
+      "bytes": 1287414,
+      "sha256": "9d4222aaec0616c7586f5a5d01bd4cc5747bdfe02b15c22d5916505c25292e2a"
+    },
+    {
       "caminho": "vacinacao/gold_doses_dia.parquet",
-      "bytes": 82075,
-      "sha256": "158cf876357440b1f80dfbb09ef79822d103eb87f427969deafcaef6e022ccfc",
+      "bytes": 82137,
+      "sha256": "6fc539bc42c380ab5ef8927c63ade03a7cdc745a93e051097722b63b99ee779a",
       "linhas": 23896,
       "schema": {
         "data_vacinacao": "timestamp[us]",
@@ -533,6 +734,11 @@
         "vacina_tipo": "large_string",
         "doses": "int64"
       }
+    },
+    {
+      "caminho": "vacinacao/gold_doses_por_paciente.csv",
+      "bytes": 235,
+      "sha256": "e23703f7dbe3f7c6429aedbc586c1511cea3170981bcf09f41386c37e95e8f78"
     },
     {
       "caminho": "vacinacao/gold_doses_por_paciente.parquet",
@@ -545,10 +751,15 @@
       }
     },
     {
+      "caminho": "vacinacao/gold_doses_uf_mes.csv",
+      "bytes": 909802,
+      "sha256": "cc2117b8baebed825a0c71d2a1bfdbc8aaa5c1d7a2c7ae85509a710e9632dfa6"
+    },
+    {
       "caminho": "vacinacao/gold_doses_uf_mes.parquet",
-      "bytes": 55125,
-      "sha256": "a70ea98e438f39365b82438801b95349fa22163b2594a930a044f6e1619f4b1c",
-      "linhas": 19790,
+      "bytes": 54402,
+      "sha256": "a837a70cc228fc214d6de93effed21c2ccc66e4fae7ff782cfede6d706bbfd69",
+      "linhas": 19789,
       "schema": {
         "ano_mes": "large_string",
         "uf_paciente": "large_string",
@@ -556,6 +767,11 @@
         "dose_grupo": "large_string",
         "doses": "int64"
       }
+    },
+    {
+      "caminho": "vacinacao/gold_estabelecimento.csv",
+      "bytes": 5470629,
+      "sha256": "66d217b85e1c7da43d0069df417ead6340d07237b53ec43b28c158fbf5286419"
     },
     {
       "caminho": "vacinacao/gold_estabelecimento.parquet",
@@ -572,6 +788,11 @@
       }
     },
     {
+      "caminho": "vacinacao/gold_estabelecimento_cnes.csv",
+      "bytes": 3442176,
+      "sha256": "100083f9b733afde4129deaeadd3d7a1f0ab725fc7742abf7499e7e76f0e4487"
+    },
+    {
       "caminho": "vacinacao/gold_estabelecimento_cnes.parquet",
       "bytes": 407759,
       "sha256": "866b9352fc9ff15cd145188165eb66effb304d1f587ac2bcf04038ab99900510",
@@ -583,6 +804,11 @@
         "natureza_estabelecimento": "large_string",
         "doses": "int64"
       }
+    },
+    {
+      "caminho": "vacinacao/gold_estrategia_faixa.csv",
+      "bytes": 5232789,
+      "sha256": "12677cb2062c36aa222179235c9329240c9aa8a45cb53870b8912f63e4ab52eb"
     },
     {
       "caminho": "vacinacao/gold_estrategia_faixa.parquet",
@@ -599,6 +825,11 @@
       }
     },
     {
+      "caminho": "vacinacao/gold_fluxo_uf.csv",
+      "bytes": 8116,
+      "sha256": "6f3b9d242813b3f65e96ccc149b006dfa23bd8c94fc5d06b326b1be4853691b4"
+    },
+    {
       "caminho": "vacinacao/gold_fluxo_uf.parquet",
       "bytes": 5422,
       "sha256": "f7700522df4162f5cb6d3537dcb00fe79d36807cafa018dad30c1ae2681aaf53",
@@ -608,6 +839,11 @@
         "uf_estabelecimento": "large_string",
         "doses": "int64"
       }
+    },
+    {
+      "caminho": "vacinacao/gold_funil_processamento.csv",
+      "bytes": 2418,
+      "sha256": "c90d80efaaab0eb946cfc0aa70bd2c7e175469648720811679a5a6e8a2dda174"
     },
     {
       "caminho": "vacinacao/gold_funil_processamento.parquet",
@@ -624,10 +860,15 @@
       }
     },
     {
+      "caminho": "vacinacao/gold_idade_dose.csv",
+      "bytes": 1993012,
+      "sha256": "de9afd71cd70b5736d221c262d553c3094ca4c80ebc788dc46b30a2e1b67f2f3"
+    },
+    {
       "caminho": "vacinacao/gold_idade_dose.parquet",
-      "bytes": 96669,
-      "sha256": "5e2fddd40a174404b196b2761fbe6c261b7696d097380fb2979592c2e7330e49",
-      "linhas": 44060,
+      "bytes": 96549,
+      "sha256": "a7f73d72a0ef9ea6c5fb8bfbbd431a7a520af8f830aaaff404c24660c7682c81",
+      "linhas": 44062,
       "schema": {
         "ano_mes": "large_string",
         "idade_paciente": "int16",
@@ -635,6 +876,11 @@
         "vacina_tipo": "large_string",
         "doses": "int64"
       }
+    },
+    {
+      "caminho": "vacinacao/gold_intervalo_doses.csv",
+      "bytes": 1383550,
+      "sha256": "0b958333b88455d60430c4be6bc541445ebbd25d7989226f0877d87bfe2917dd"
     },
     {
       "caminho": "vacinacao/gold_intervalo_doses.parquet",
@@ -646,6 +892,11 @@
         "intervalo_dias": "int32",
         "pacientes": "int64"
       }
+    },
+    {
+      "caminho": "vacinacao/gold_kpis_mensais.csv",
+      "bytes": 4344,
+      "sha256": "0e2d2866b74f7f4d32363e2e046ec73eaca17e0a8086c936ea6350f1b8055879"
     },
     {
       "caminho": "vacinacao/gold_kpis_mensais.parquet",
@@ -665,9 +916,14 @@
       }
     },
     {
+      "caminho": "vacinacao/gold_municipio_mes.csv",
+      "bytes": 20251469,
+      "sha256": "237da667934d25ea588cd77d7c78a3fcd3bc3c3b6cf30e24107bbf39af6374b1"
+    },
+    {
       "caminho": "vacinacao/gold_municipio_mes.parquet",
-      "bytes": 2787443,
-      "sha256": "e316b35fc125cc683a3b01a38d13621ea059c038da49a16b0840149f4f7625f7",
+      "bytes": 2787437,
+      "sha256": "e8c96f546d667c6b215c462b8fde3a3beb61e6d5a90d8154125c385d31566efd",
       "linhas": 449619,
       "schema": {
         "codigo_municipio_paciente": "large_string",
@@ -682,6 +938,11 @@
       }
     },
     {
+      "caminho": "vacinacao/gold_nacionalidade_etnia.csv",
+      "bytes": 16607,
+      "sha256": "dd70e9ade5b2cfe0373e0b63b81cd97d7433180965ee34efeb7cf67d4f746fe3"
+    },
+    {
       "caminho": "vacinacao/gold_nacionalidade_etnia.parquet",
       "bytes": 8890,
       "sha256": "6670ad862d95348e27be610632a6f146de1b7b6fa66c06a001d66ceb5af6b159",
@@ -693,10 +954,15 @@
       }
     },
     {
+      "caminho": "vacinacao/gold_perfil.csv",
+      "bytes": 45171417,
+      "sha256": "2f7f7e127c74cc0f8ace337901f579f701a21d694644fc0c6e58c2738c60925f"
+    },
+    {
       "caminho": "vacinacao/gold_perfil.parquet",
-      "bytes": 1175554,
-      "sha256": "83e65a388666f230448fe94b997b41328d29fe709aa363778a40ec5c3d347b37",
-      "linhas": 671869,
+      "bytes": 1175395,
+      "sha256": "130ae6224817323317a0b91e3adcc0ed2119f64ebcface61f22cc0a625c3ebac",
+      "linhas": 671843,
       "schema": {
         "ano_mes": "large_string",
         "uf_paciente": "large_string",
@@ -707,6 +973,11 @@
         "dose_grupo": "large_string",
         "doses": "int64"
       }
+    },
+    {
+      "caminho": "vacinacao/gold_qualidade_colunas.csv",
+      "bytes": 2123,
+      "sha256": "82ac7527eef2a677fa98a1d53547ad422395ac22b68090e4115305827692dfd4"
     },
     {
       "caminho": "vacinacao/gold_qualidade_colunas.parquet",
@@ -722,6 +993,11 @@
         "pct_mais_frequente": "double",
         "exemplo": "large_string"
       }
+    },
+    {
+      "caminho": "vacinacao/gold_resumo_geral.csv",
+      "bytes": 403,
+      "sha256": "2b6cf363ad2d5e3e994d7560429fd2a2102b355ca8583b165437ed6156008c2b"
     },
     {
       "caminho": "vacinacao/gold_resumo_geral.parquet",
@@ -750,6 +1026,11 @@
       }
     },
     {
+      "caminho": "vacinacao/gold_vacina_fabricante.csv",
+      "bytes": 22028862,
+      "sha256": "05cc1da87f7cb30ed3b1964b3efc887913133c266210de3030b831ab4f23267b"
+    },
+    {
       "caminho": "vacinacao/gold_vacina_fabricante.parquet",
       "bytes": 750376,
       "sha256": "8867db3f45295f2d18bbe87ce72b45c8b7b8072b934c8dce3aa14d6d1caa33b5",
@@ -764,9 +1045,52 @@
       }
     },
     {
+      "caminho": "validacao/auditoria_nominal_d1_repetidas.parquet",
+      "bytes": 3870,
+      "sha256": "dbfcd8a1b102332bb10f79ae2a2fe8d0e19e26a830c7cf56c8b013fb5f6009df",
+      "linhas": 7,
+      "schema": {
+        "ano": "int64",
+        "doses_d1": "int64",
+        "criancas": "int64",
+        "repetidas_mesmo_dia": "int64",
+        "pct_doses_alem_da_primeira": "double"
+      }
+    },
+    {
+      "caminho": "validacao/auditoria_nominal_idades.parquet",
+      "bytes": 2497,
+      "sha256": "c6379849cae83b2446694154ae50ead71e0b2ff99d2cacc862424424957ca2e6",
+      "linhas": 7,
+      "schema": {
+        "ano": "int64",
+        "doses_idade_maior_110": "int64",
+        "doses": "int64"
+      }
+    },
+    {
+      "caminho": "validacao/auditoria_nominal_origem_dose_1_ano.parquet",
+      "bytes": 8037,
+      "sha256": "23517492934e1d46e8de75d7bf8ea603b574538e9e9cf062fc691b9fdeca7eda",
+      "linhas": 850,
+      "schema": {
+        "ano": "int64",
+        "vacina_tipo": "large_string",
+        "dose_grupo": "large_string",
+        "descricao_dose_vacina": "large_string",
+        "ordem_dose_paciente": "int32",
+        "doses": "int64"
+      }
+    },
+    {
+      "caminho": "validacao/gold_validacao_referencias.csv",
+      "bytes": 358970,
+      "sha256": "3d86d3fcc3e5f2707463c51f7fcec52d0d93d5aa73717d880a53f917df3d98b5"
+    },
+    {
       "caminho": "validacao/gold_validacao_referencias.parquet",
-      "bytes": 28396,
-      "sha256": "54cf841c392b0086b30e848bec64904db944fa8f7b9a000fcb963044cb155e60",
+      "bytes": 28381,
+      "sha256": "58e3868dddfd0963686a148db58747613eeeae37d56be9c32cbd3976d22cbdfd",
       "linhas": 2506,
       "schema": {
         "referencia": "large_string",
@@ -785,9 +1109,14 @@
       }
     },
     {
+      "caminho": "validacao/gold_validacao_resumo.csv",
+      "bytes": 457,
+      "sha256": "74272d2e680252a868093916f6c8e4df617a46152779a3775911e5537b59f525"
+    },
+    {
       "caminho": "validacao/gold_validacao_resumo.parquet",
-      "bytes": 3575,
-      "sha256": "6c4e1b64a5143e9f738f091d413080b5447b06ec97a7176b92b58494dbab9739",
+      "bytes": 3579,
+      "sha256": "30f4a34d4703becfcef4f45c1b359af817a625e383a7a0a120fa06ea856be3b8",
       "linhas": 12,
       "schema": {
         "metrica": "large_string",

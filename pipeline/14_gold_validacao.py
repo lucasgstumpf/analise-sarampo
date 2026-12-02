@@ -29,16 +29,16 @@ Uso:   python pipeline/14_gold_validacao.py
 import json
 import os
 import sys
+from functools import partial
 
 import numpy as np
 import pandas as pd
 
 import config
+from comum.gold import salvar_tabela
 
 GOLD_DIR = config.GOLD / "validacao"
-REFERENCIAS = config.DADOS / "referencia"
-if not REFERENCIAS.exists():  # com SARAMPO_DADOS_DIR, as referências continuam as do repositório
-    REFERENCIAS = config.RAIZ / "data" / "referencia"
+REFERENCIAS = config.REFERENCIA
 REF_CASOS = "ms_sarampo_casos_obitos_1990_2026"
 REF_COBERTURA = "tabnet_cobertura_uf_ano"
 TOLERANCIA_COBERTURA_CPNI = 0.05     # pontos percentuais: mesmo dado (CPNI), só recalculado
@@ -153,10 +153,8 @@ def comparar_cobertura(uf_sigla: dict[str, str]) -> pd.DataFrame:
     })
 
 
-def salvar(nome: str, tabela: pd.DataFrame) -> None:
-    tabela.to_parquet(GOLD_DIR / f"{nome}.parquet", index=False, compression="zstd")
-    tabela.to_csv(GOLD_DIR / f"{nome}.csv", index=False, encoding="utf-8", lineterminator="\n")
-
+# .parquet + .csv, gravação atômica (comum/gold.py)
+salvar = partial(salvar_tabela, GOLD_DIR)
 
 def main() -> None:
     GOLD_DIR.mkdir(parents=True, exist_ok=True)

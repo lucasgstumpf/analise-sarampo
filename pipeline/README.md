@@ -1,8 +1,9 @@
 # Pipeline de dados (arquitetura medalhão)
 
 Este diretório tem todo o código que baixa e trata os dados do projeto. Os scripts são
-numerados na ordem em que devem rodar: primeiro todas as fontes na **bronze** (01-04),
-depois a limpeza na **silver** (05-08) e por fim as tabelas de análise na **gold** (09-14).
+numerados na ordem em que devem rodar: primeiro todas as fontes na **bronze** (01-04, 15-16),
+depois a limpeza na **silver** (05-08, 17-18) e por fim as tabelas de análise na **gold**
+(09-13 e 19-22; a validação, 14, roda por último).
 A gold tem tudo o que os notebooks precisam: quem tiver só a pasta `data/gold/` (ela vai
 para o git) roda todos os notebooks, sem baixar nem tratar nada.
 
@@ -26,18 +27,27 @@ pipeline/
 ├── 14_gold_validacao.py           compara a gold com as referências oficiais do MS (data/referencia/)
 ├── 21_gold_integrada.py           cobertura x casos x população por UF/município e ano (análise visual)
 ├── 22_gold_integrada_mes.py       casos, doses e cobertura móvel por UF e mês; casos por município e mês
+├── baixar_azure.py / publicar_azure.py  baixa / publica uma versão das camadas no Azure
 ├── comum/
 │   ├── datasus.py                 download do FTP, .dbc -> .dbf -> .csv, leitura da bronze
-│   ├── dbc_puro.py                conversão .dbc -> .dbf em Python puro (se o pyreaddbc não instalar)
-│   └── dicionarios.py             de-para de colunas de cada fonte e filtro de vacinas de sarampo
+│   ├── dbc_rapido.py / dbc_puro.py  conversão .dbc -> .dbf (com numba / em Python puro)
+│   ├── dbf_rapido.py              leitura de .dbf em blocos, só com as colunas pedidas
+│   ├── dicionarios.py             de-para de colunas de cada fonte e filtro de vacinas de sarampo
+│   ├── gold.py                    gravação das tabelas da gold (.parquet + .csv, atômica)
+│   ├── manifesto.py               _manifesto.json de cada camada (arquivos, tamanhos, hashes)
+│   └── azure.py                   acesso ao Azure Blob Storage
+├── testes/                        testes das regras críticas (python -m unittest discover -s pipeline/testes)
 └── utilitarios/
+    ├── baixar_tudo.py             baixa todas as fontes da bronze sem acompanhamento
+    ├── auditar_vacinacao_nominal.py  documentos substituídos, origem da D1 e D1 repetidas (base nominal)
+    ├── baixar_referencias_socioeconomicas.py  renda, Gini e voto por UF (data/referencia/)
     ├── consultar_tabnet.py        cobertura oficial do TabNet por UF e ano (referência do passo 19)
     ├── consultar_tabnet_doses.py  doses do TabNet por UF e mês, 2007-2022 (referência do passo 22)
-    ├── consultar_tabnet_municipios.py  cobertura do TabNet por município, 2017-2022 (referência do passo 21)
-    ├── migrar_estrutura_antiga.py move os dados da estrutura antiga para a nova (uma vez só)
-    ├── filtrar_mes_manual.py      filtra para sarampo um mês do SI-PNI baixado à mão
-    └── ver_primeiras_linhas.py    espia as primeiras linhas de um CSV bruto do SI-PNI
+    └── consultar_tabnet_municipios.py  cobertura do TabNet por município, 2017-2022 (referência do passo 21)
 ```
+
+Os utilitários da migração para esta estrutura (já feita) e os da base baixada à mão em
+jan/2026 estão arquivados em `_codigo_antigo/pipeline_utilitarios/`.
 
 ## Como rodar
 
@@ -98,10 +108,6 @@ Os `.csv` da bronze mantêm os nomes de coluna originais da fonte. A única exce
 download já é filtrado para as vacinas com componente de sarampo e salvo com as colunas
 renomeadas. O `.zip` original é apagado só depois de o filtrado estar gravado e registrado
 no manifesto, que permite retomar a coleta de onde parou.
-
-`data/bronze/sipni_manual/` guarda as bases baixadas à mão na primeira versão dos notebooks
-02-04 (janeiro/2026 completo, amostra e o recorte de sarampo). Os notebooks não dependem
-mais delas: hoje leem a gold.
 
 ### Silver: dado limpo
 
@@ -204,8 +210,8 @@ O CPNI só publica a cobertura da 2ª dose (código 098) a partir de 2013; antes
 | Tabela | Granularidade |
 |---|---|
 | `gold_nascidos_vivos_municipio_ano` / `_uf_ano` | nascidos vivos (SINASC) por município de residência / UF e Brasil, 1994-hoje |
-| `gold_populacao_municipio_ano` / `_uf_ano` | população total, <1, 1, 1-4 e <5 anos, 1980-2025 (IBGE/POP até 1999, SVS depois) |
-| `gold_cobertura_nominal_municipio_ano` / `_uf_ano` | 2020+: doses D1 e D2 de SCR em crianças de 1 ano (município de aplicação), população-alvo (SINASC do ano anterior) e cobertura |
+| `gold_populacao_municipio_ano` / `_uf_ano` | população total, <1, 1, 1-4 e <5 anos, 1994-2025 (IBGE/POP até 1999, SVS depois) |
+| `gold_cobertura_nominal_municipio_ano` / `_uf_ano` | 2020+: doses D1 e D2 de SCR em crianças de 1 ano (município de aplicação, sem as repetidas no mesmo dia), crianças distintas com D1/D2 no ano, população-alvo (SINASC do ano anterior) e cobertura por doses e por crianças |
 | `gold_doses_d1_d2_nominal_uf_mes` | 2020+: doses D1 e D2 em crianças de 1 ano por mês da vacinação e UF de aplicação (entrada da cobertura móvel por UF do passo 22) |
 | `gold_serie_cobertura_uf_ano` | cobertura D1 e D2 por UF e Brasil, 1994-hoje: CPNI do FTP até 2016, TabNet (oficial) em 2017-2022, nominal a partir de 2023 (coluna `fonte`) |
 
@@ -270,47 +276,3 @@ Lacunas: 2019 está incompleto na fonte (SI-PNI agregado descontinuado). O ano d
 corte é parcial em todas as fontes.
 
 Todos os notebooks leem só `data/gold/` (e `data/referencia/` quando cruzam com fontes externas).
-
-## Migração da estrutura antiga
-
-Antes desta reorganização os dados ficavam em `data/sarampo/{raw,processed}`,
-`data/vacinacao/{raw,processed}` e `data/geo`. O utilitário abaixo move tudo para as
-pastas novas, sem baixar de novo e sem apagar dados, e corrige os caminhos gravados no
-manifesto do passo 03:
-
-```
-python pipeline/utilitarios/migrar_estrutura_antiga.py              # simulação: só lista
-python pipeline/utilitarios/migrar_estrutura_antiga.py --executar   # move de verdade
-```
-
-| Antes | Depois |
-|---|---|
-| `data/sarampo/raw/` | `data/bronze/sinan_sarampo/` |
-| `data/sarampo/processed/` | `data/silver/sinan_sarampo/` |
-| `data/vacinacao/raw/` (CPNI/DPNI) | `data/bronze/sipni_historico/` |
-| `data/vacinacao/processed/` (CPNI/DPNI) | `data/silver/sipni_historico/` |
-| `data/vacinacao/processed/sipni_doses_sarampo_sipni_*` | `data/bronze/sipni_doses/` |
-| `data/vacinacao/processed/_auditoria/` | `data/bronze/sipni_doses/_auditoria/` (o `processamento_resumo.json` vai para `data/silver/sipni_doses/_auditoria/`) |
-| `data/vacinacao/processed/silver/` | `data/silver/sipni_doses/` |
-| `data/vacinacao/processed/gold/` | `data/gold/vacinacao/` |
-| outros arquivos de `data/vacinacao/{raw,processed}` | `data/bronze/sipni_manual/` |
-| `data/geo/{uf,municipios,uf_meta}.json` | `data/bronze/ibge/` |
-| `data/geo/populacao_municipios.csv` | `data/silver/ibge/` |
-
-Correspondência com os scripts antigos (as versões antigas ficaram guardadas em
-`_codigo_antigo/`, na raiz do projeto, e podem ser apagadas quando o pipeline novo estiver
-conferido):
-
-| Antes | Depois |
-|---|---|
-| `data/datasus_lib.py` | `pipeline/comum/datasus.py` (download/conversão) |
-| `data/dbc_puro.py` | `pipeline/comum/dbc_puro.py` |
-| `data/sarampo/extract.py` | `01_bronze_sinan_sarampo.py` + `05_silver_sinan_sarampo.py` |
-| `data/vacinacao/extract_historico.py` | `02_bronze_sipni_historico.py` + `06_silver_sipni_historico.py` |
-| `data/vacinacao/extract_recentes.py` | `03_bronze_sipni_doses.py` |
-| `data/geo/baixar_malhas.py` | `04_bronze_ibge.py` + `08_silver_ibge.py` |
-| `data/vacinacao/processar_vacinacao.py` | `07_silver_sipni_doses.py` |
-| `data/vacinacao/gerar_gold.py` | `09_gold_vacinacao.py` |
-| `data/vacinacao/filtrar_sarampo.py` | `utilitarios/filtrar_mes_manual.py` |
-| `data/vacinacao/ver_primeiras_linhas.py` | `utilitarios/ver_primeiras_linhas.py` |
-| de-para de colunas espalhados nos scripts | `comum/dicionarios.py` |

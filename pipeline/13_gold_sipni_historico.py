@@ -35,11 +35,13 @@ Uso:   python pipeline/13_gold_sipni_historico.py
 """
 
 import json
+from functools import partial
 
 import pandas as pd
 import pyarrow.parquet as pq
 
 import config
+from comum.gold import salvar_tabela
 
 GOLD_DIR = config.GOLD / "sipni_historico"
 ANOS = range(1994, 2020)
@@ -98,6 +100,21 @@ def indicador_d1(ano: int, codigo: str, dose: str) -> bool:
     return codigo == "021"
 
 
+def juntar_distrito_federal(cob: pd.DataFrame) -> pd.DataFrame:
+    """Distrito Federal, 2004-2012: as doses de SCR vêm em códigos que não são municípios do IBGE
+    (537000, 537001, 537002), sem população-alvo, às vezes com dose "01" em vez de "D1"; e
+    Brasília (530010) traz a população-alvo com 0 doses. Juntos em 530010, dão exatamente a
+    cobertura do TabNet (ex.: 2011, 39.324 doses / 43.930 = 89,52%). Sem isso o DF ficava fora
+    do indicador nesses anos."""
+    cob = cob.copy()
+    pseudo_df = cob["codigo_municipio"].str.startswith("537", na=False)
+    cob.loc[pseudo_df, "codigo_municipio"] = "530010"
+    df_scr = ((cob["codigo_municipio"] == "530010") & cob["ano"].between(2004, 2012)
+              & (cob["codigo_imunobiologico"] == "021"))
+    cob.loc[df_scr, "indicador_d1_sarampo"] = True
+    return cob
+
+
 def municipio_6_digitos(codigo: pd.Series) -> pd.Series:
     """7 dígitos (com verificador, até 2012) -> 6; os de 6 ficam como estão."""
     codigo = codigo.str.strip()
@@ -109,11 +126,8 @@ def numero(serie: pd.Series) -> pd.Series:
     return pd.to_numeric(serie.str.replace(",", ".", regex=False), errors="coerce")
 
 
-def salvar(nome: str, tabela: pd.DataFrame) -> None:
-    tabela.to_parquet(GOLD_DIR / f"{nome}.parquet", index=False, compression="zstd")
-    tabela.to_csv(GOLD_DIR / f"{nome}.csv", index=False, encoding="utf-8", lineterminator="\n")
-    print(f"{nome}: {len(tabela):,} linhas")
-
+# .parquet + .csv, gravação atômica (comum/gold.py)
+salvar = partial(salvar_tabela, GOLD_DIR)
 
 def ler_doses() -> tuple[pd.DataFrame, pd.DataFrame]:
     """DPNI, ano a ano em pedaços, só as vacinas com sarampo. Devolve (por município x ano,
@@ -176,6 +190,7 @@ def ler_cobertura() -> pd.DataFrame:
         indicador_d1(a, c, d if isinstance(d, str) else "")
         for a, c, d in zip(cob["ano"], cob["codigo_imunobiologico"], cob["dose_original"])
     ]
+    cob = juntar_distrito_federal(cob)
     for coluna in ["codigo_uf", "codigo_municipio", "codigo_imunobiologico", "imunobiologico",
                    "dose_original", "faixa_etaria_original"]:
         cob[coluna] = cob[coluna].astype("string")

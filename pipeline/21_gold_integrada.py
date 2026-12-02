@@ -37,11 +37,13 @@ Uso:   python pipeline/21_gold_integrada.py
 """
 
 import json
+from functools import partial
 
 import numpy as np
 import pandas as pd
 
 import config
+from comum.gold import salvar_tabela
 
 GOLD_DIR = config.GOLD_INTEGRADA
 META = 95.0
@@ -51,12 +53,8 @@ ANOS_TABNET = range(2017, 2023)  # cobertura municipal oficial do TabNet, como a
 ANO_RENDA = 2024  # ano de referência da renda e do Gini (o de 2025 também está no CSV)
 
 
-def salvar(nome: str, tabela: pd.DataFrame) -> None:
-    tabela = tabela.reset_index(drop=True)
-    tabela.to_parquet(GOLD_DIR / f"{nome}.parquet", index=False, compression="zstd")
-    tabela.to_csv(GOLD_DIR / f"{nome}.csv", index=False, encoding="utf-8", lineterminator="\n")
-    print(f"{nome}: {len(tabela):,} linhas", flush=True)
-
+# .parquet + .csv, gravação atômica (comum/gold.py)
+salvar = partial(salvar_tabela, GOLD_DIR)
 
 def meta_ufs() -> pd.DataFrame:
     ufs = json.loads((config.GOLD / "ibge" / "uf_meta.json").read_text(encoding="utf-8"))
@@ -110,7 +108,7 @@ def cobertura_municipio() -> pd.DataFrame:
         d2[["ano", "codigo_municipio", "cobertura_d2_percentual"]], on=["ano", "codigo_municipio"], how="left")
     hist["fonte_cobertura"] = "SI-PNI agregado (CPNI)"
 
-    t = pd.read_csv(config.RAIZ / "data" / "referencia" / "tabnet_cobertura_municipio_ano.csv",
+    t = pd.read_csv(config.REFERENCIA / "tabnet_cobertura_municipio_ano.csv",
                     dtype={"codigo_municipio": str})
     t = (t[t["ano"].isin(ANOS_TABNET)]
          .pivot_table(index=["ano", "codigo_municipio"], columns="indicador", values="cobertura_percentual")
@@ -203,8 +201,12 @@ def tabela_uf(ufs: pd.DataFrame, mun: pd.DataFrame) -> pd.DataFrame:
         columns={"fonte": "fonte_casos"})
 
     pop = populacao("uf")
-    df = cob.merge(pop, on=["ano", "codigo_uf"], how="left").merge(casos, on=["ano", "codigo_uf"], how="left")
-    df = df[df["ano"] >= ANO_INICIO_COBERTURA]
+    # Grade completa (UFs e Brasil x anos): uma UF sem cobertura num ano continua com os casos.
+    grade = pd.MultiIndex.from_product(
+        [range(ANO_INICIO_COBERTURA, config.DATA_CORTE.year + 1), list(ufs["codigo_uf"]) + ["00"]],
+        names=["ano", "codigo_uf"]).to_frame(index=False)
+    df = (grade.merge(cob, on=["ano", "codigo_uf"], how="left").merge(pop, on=["ano", "codigo_uf"], how="left")
+          .merge(casos, on=["ano", "codigo_uf"], how="left"))
     df = acrescentar_derivados(df, "codigo_uf")
 
     # Visão municipal resumida por UF: quantos municípios bateram a meta e quantos tiveram caso.
@@ -244,7 +246,7 @@ def tabela_uf(ufs: pd.DataFrame, mun: pd.DataFrame) -> pd.DataFrame:
 
 
 def perfil_social(ufs: pd.DataFrame) -> pd.DataFrame:
-    ref = config.DADOS / "referencia"
+    ref = config.REFERENCIA
     renda = pd.read_csv(ref / "ibge_renda_gini_uf_2024_2025.csv", dtype={"codigo_uf": str})
     renda = renda[(renda["nivel"] == "uf") & (renda["ano"] == ANO_RENDA)]
     renda = renda[["uf", "renda_per_capita_reais", "indice_gini"]].assign(ano_renda=ANO_RENDA)

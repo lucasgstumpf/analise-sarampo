@@ -23,6 +23,7 @@ import re
 import pandas as pd
 
 import config
+from comum.gold import salvar_tabela
 from comum.dicionarios import COLUNAS_SIPNI
 
 GOLD_DIR = config.GOLD / "sipni_todas_vacinas"
@@ -45,11 +46,7 @@ def ler_mensais(prefixo: str) -> pd.DataFrame:
 
 
 def salvar(nome: str, tabela: pd.DataFrame) -> None:
-    tabela = tabela.reset_index(drop=True)
-    tabela.to_parquet(GOLD_DIR / f"{nome}.parquet", index=False, compression="zstd")
-    tabela.to_csv(GOLD_DIR / f"{nome}.csv", index=False, encoding="utf-8", lineterminator="\n")
-    print(f"{nome}: {len(tabela):,} linhas ({tabela['ano_mes'].nunique()} meses)")
-
+    salvar_tabela(GOLD_DIR, nome, tabela, f" ({tabela['ano_mes'].nunique()} meses)")
 
 def main() -> None:
     GOLD_DIR.mkdir(parents=True, exist_ok=True)

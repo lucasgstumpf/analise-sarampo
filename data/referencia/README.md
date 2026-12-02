@@ -44,6 +44,16 @@ publica a base da vigilância depois das reclassificações; o arquivo do FTP do
 base preliminar. Diferenças pequenas são esperadas; as maiores ficam registradas, com a
 justificativa, em `divergencias_conhecidas.csv`.
 
+Registros possivelmente repetidos ficam na contagem (auditoria de 01/12/2026). A base pública não
+tem o número da notificação, e nenhum caso confirmado é igual a outro nas 107 colunas. O campo
+`numero_duplicidade` (`NDUPLIC_N` do SINAN, valores 0, 1 e 2) é uma marca, preenchida em só 74
+confirmados. Repetir data de notificação, município, idade e sexo é comum num surto (10.884
+confirmados em 2018-2020); com uma chave mais estrita (início dos sintomas e do exantema, raça,
+município de notificação, data da última dose e situação vacinal), sobram 69 linhas além da
+primeira de cada grupo, 52 delas em 2018-2019. Excluir essas 69, ou os 74 marcados, mudaria
+menos de 0,3% de qualquer ano, e a contagem já bate com a série do MS (2018: −0,11%;
+2019: +0,17%), que também os inclui.
+
 ## `tabnet_cobertura_uf_ano.csv`
 
 Cobertura vacinal oficial por UF e Brasil, 1994 a 2022, do TabNet "Imunizações - Cobertura -

@@ -88,6 +88,14 @@ DOSE_NUMERO = {
 }
 
 
+def numero_dose(descricao: pd.Series) -> pd.Series:
+    """Número da dose pela descrição: o DOSE_NUMERO e, para os rótulos fora dele que começam por
+    "Nª Dose" ("5ª Dose", "3ª Dose Fracionada", "1ª Dose Revacinação Dobrada"...), o N.
+    Reforços, "Dose" sem número e o resto ficam vazios."""
+    numero_texto = pd.to_numeric(descricao.str.extract(r"^(\d+)ª Dose", expand=False))
+    return descricao.map(DOSE_NUMERO).fillna(numero_texto).astype("Int8")
+
+
 def arquivos_mensais() -> list[tuple[int, int, Path]]:
     """CSVs mensais da bronze, em ordem cronológica: [(ano, mês, caminho), ...]."""
     achados = []
@@ -114,7 +122,7 @@ def tratar_mes(df: pd.DataFrame, ano: int, mes: int) -> pd.DataFrame:
     df["vacinacao_fora_do_mes"] = (df["data_vacinacao"].dt.year != ano) | (df["data_vacinacao"].dt.month != mes)
 
     # Dose como número (0 = dose zero, 1, 2...) + descrição original; reforços/adicional ficam sem número.
-    df["dose_numero"] = df["descricao_dose_vacina"].map(DOSE_NUMERO).astype("Int8")
+    df["dose_numero"] = numero_dose(df["descricao_dose_vacina"])
 
     df["sexo_paciente"] = df["sexo_paciente"].map(SEXO).fillna("Ignorado")
     df["vacina_tipo"] = df["sigla_vacina"].map(VACINA_TIPO).fillna("Outra")

@@ -80,7 +80,7 @@ def casos() -> pd.DataFrame:
 
 def tabnet() -> pd.DataFrame:
     """Referência do TabNet (doses por UF e mês) em formato largo, um indicador por coluna."""
-    t = pd.read_csv(config.RAIZ / "data" / "referencia" / "tabnet_doses_uf_mes.csv", dtype={"codigo_uf": str})
+    t = pd.read_csv(config.REFERENCIA / "tabnet_doses_uf_mes.csv", dtype={"codigo_uf": str})
     return t.pivot_table(index=["ano_mes", "codigo_uf"], columns="indicador", values="doses",
                          aggfunc="sum", fill_value=0).reset_index()
 
@@ -189,6 +189,11 @@ def tabela_uf_mes(ufs: pd.DataFrame, c: pd.DataFrame) -> pd.DataFrame:
 
     obs = pd.Series(pd.NA, index=df.index, dtype="string")
     obs[df["ano_mes"] == "2020-12"] = "doses abaixo do padrão na base nominal (menos de 30% da mediana em 16 UFs)"
+    # Janela de 12 meses que cruza a troca de fonte: parte TabNet, parte nominal (que em 2022 ficava
+    # ~7 p.p. acima do TabNet); o salto de dez/2022 para jan/2023 vem daí, não da vacinação.
+    inicio = pd.Period(ANO_MES_COBERTURA_NOMINAL, "M")
+    emenda = [str(inicio + k) for k in range(11)]
+    obs[df["ano_mes"].isin(emenda)] = "cobertura móvel mistura TabNet e base nominal na janela de 12 meses"
     obs[df["ano_mes"] == df["ano_mes"].max()] = (
         f"último mês com dados (parcial: SINAN com notificações até {ultima_notificacao:%d/%m/%Y})")
     df["observacao"] = obs
