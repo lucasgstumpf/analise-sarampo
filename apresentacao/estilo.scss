@@ -1,0 +1,35 @@
+/*-- scss:defaults --*/
+$presentation-font-size-root: 32px;
+$presentation-heading-font-weight: 600;
+$link-color: #1f5f8b;
+
+/*-- scss:rules --*/
+.reveal .slide-number,
+.reveal .footer {
+  font-size: 0.5em;
+}
+
+.reveal .pergunta {
+  font-size: 1.5em;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.reveal .apoio {
+  margin-top: 1.5em;
+  text-align: center;
+  color: #52514e;
+  font-size: 0.7em;
+}
+
+.reveal .fonte {
+  position: absolute;
+  bottom: 1.2em;
+  font-size: 0.45em;
+  color: #898781;
+}
+
+.reveal .interativo h2 {
+  margin-bottom: 0.2em;
+}

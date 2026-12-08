@@ -1,0 +1,283 @@
+---
+title: "Análise Visual Espaço-Temporal da Relação entre Cobertura Vacinal e Incidência de Sarampo no Brasil"
+subtitle: "Análise visual da cobertura vacinal e da incidência de sarampo no Brasil"
+author: "Breno Ortiz Nalin · Ígor José Rodrigues · Lucas Gaspar Stumpf"
+institute: "Análise Visual de Dados · Prof. Danilo Medeiros Eler · PPGCC/UNESP · 30/11/2026"
+lang: pt-BR
+jupyter: python3
+execute:
+  echo: false
+  warning: false
+format:
+  revealjs:
+    theme: [default, estilo.scss]
+    slide-number: true
+    progress: true
+    hash: true
+    transition: none
+    center: false
+    width: 1280
+    height: 720
+    footer: "Análise Visual Espaço-Temporal da Relação entre Cobertura Vacinal e Incidência de Sarampo no Brasil · Análise Visual de Dados"
+    toc: false
+---
+
+## {.center}
+
+::: {.pergunta}
+A queda da cobertura vacinal veio antes da volta do sarampo ao Brasil?  
+E ela explica onde o surto foi mais intenso?
+:::
+
+::: {.fragment .apoio}
+2007-2026 · 27 UFs e 5.570 municípios · SI-PNI e SINAN (DATASUS)
+:::
+
+::: notes
+Pergunta norteadora: abrir com ela e voltar a ela nas conclusões.
+A primeira parte é sobre o tempo (ordem dos acontecimentos); a segunda é sobre o espaço
+(onde a cobertura era menor, houve mais casos?).
+:::
+
+## Roteiro
+
+1. Introdução
+2. Fundamentação teórica
+3. Dados e sistema
+4. Resultados
+5. Conclusões
+
+::: notes
+[Tempo previsto da apresentação: __ min. Quem apresenta cada parte.]
+:::
+
+# Introdução
+
+## Contexto
+
+:::: {.columns}
+::: {.column width="50%"}
+### 2007-2016
+Cobertura da 1ª dose **na meta de 95%** em todos os anos  
+Em 2016, **1 caso** confirmado
+:::
+::: {.column width="50%"}
+### 2017-2019
+Cobertura da 1ª dose em **86,2%** (2017)  
+**9.319** casos em 2018 e **21.741** em 2019
+:::
+::::
+
+::: {.fonte}
+Fonte: SI-PNI (cobertura D1, CPNI até 2016 e TabNet a partir de 2017) e SINAN (casos confirmados).
+Parte da queda de 2017 vem da troca de fonte (pelo CPNI, 90,9%).
+:::
+
+::: notes
+[Notas do apresentador]
+:::
+
+## Motivação e objetivo
+
+- [Por que olhar cobertura × incidência no espaço e no tempo]
+- [Objetivo do trabalho]
+
+## Perguntas de análise
+
+1. [Pergunta 1]
+2. [Pergunta 2]
+3. [Pergunta 3]
+
+# Fundamentação teórica
+
+## Análise visual de dados
+
+- [Conceitos da disciplina que embasam o trabalho]
+
+## Técnicas de visualização utilizadas
+
+| Técnica | Para quê |
+|---|---|
+| [Técnica 1] | [Objetivo] |
+| [Técnica 2] | [Objetivo] |
+| [Técnica 3] | [Objetivo] |
+
+## Trabalhos relacionados
+
+- [Referência 1]
+- [Referência 2]
+
+# Dados e sistema
+
+## Fontes de dados
+
+- [SI-PNI: o que contém e período]
+- [SINAN: o que contém e período]
+- [IBGE / SINASC / outras]
+
+## Pipeline de preparação
+
+[Diagrama da pipeline]
+
+## Ferramentas e bibliotecas
+
+- [Linguagem e bibliotecas]
+- [Ambiente interativo]
+
+## Limitações dos dados
+
+- [Lacuna 1]
+- [Lacuna 2]
+
+# Resultados
+
+## Panorama nacional
+
+[Figura]
+
+::: notes
+[Achado principal desta figura]
+:::
+
+## Visão por UF
+
+[Figura]
+
+## Visão por município
+
+[Figura]
+
+## O surto percorreu as UFs em sequência {.interativo}
+
+```{python}
+import json
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import plotly.graph_objects as go
+
+GOLD = Path("../data/gold")
+
+uf_mes = pd.read_parquet(GOLD / "integrada" / "gold_integrada_uf_mes.parquet")
+uf_mes = uf_mes[uf_mes["nivel"] == "uf"]
+
+
+def para_d3(geom):
+    # O Plotly desenha mapas com o d3-geo, que espera o anel externo em sentido horário.
+    def area(anel):
+        x, y = np.asarray(anel)[:, 0], np.asarray(anel)[:, 1]
+        return 0.5 * float(np.sum(x[:-1] * y[1:] - x[1:] * y[:-1]))
+    poligonos = [geom["coordinates"]] if geom["type"] == "Polygon" else geom["coordinates"]
+    for poligono in poligonos:
+        for k, anel in enumerate(poligono):
+            if (area(anel) > 0) == (k == 0):
+                anel.reverse()
+
+
+def arredondar(coords, casas=2):
+    if isinstance(coords[0], (int, float)):
+        return [round(coords[0], casas), round(coords[1], casas)]
+    return [arredondar(c, casas) for c in coords]
+
+
+geo = json.loads((GOLD / "ibge" / "uf.json").read_text(encoding="utf-8"))
+for f in geo["features"]:
+    f["geometry"]["coordinates"] = arredondar(f["geometry"]["coordinates"])
+    para_d3(f["geometry"])
+    f["id"] = f["properties"]["codarea"]
+ids = [f["id"] for f in geo["features"]]
+
+NOMES_MES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
+MESES = sorted(m for m in uf_mes["ano_mes"].unique() if "2018-01" <= m <= "2020-12")
+
+
+def rotulo(m):
+    return f"{NOMES_MES[int(m[5:]) - 1]}/{m[:4]}"
+
+
+def quadro(m):
+    d = uf_mes[uf_mes["ano_mes"] == m].set_index("codigo_uf").reindex(ids)
+    inc = d["incidencia_100mil"].astype(float)
+    z = np.log10(inc.fillna(0).clip(lower=0.01))
+    txt = [f"<b>{n}</b><br>{rotulo(m)}<br>{int(c)} casos<br>{i:.2f} por 100 mil".replace(".", ",")
+           for n, c, i in zip(d["nome_uf"], d["casos_confirmados"], inc)]
+    return z, txt
+
+
+z0, t0 = quadro(MESES[0])
+fig = go.Figure(
+    data=[go.Choropleth(
+        geojson=geo, locations=ids, z=z0, text=t0, hovertemplate="%{text}<extra></extra>",
+        colorscale="Purples", zmin=-2, zmax=2, marker_line_color="white", marker_line_width=0.6,
+        colorbar=dict(title="casos por<br>100 mil hab.", tickvals=[-2, -1, 0, 1, 2],
+                      ticktext=["0 a 0,01", "0,1", "1", "10", "100"], len=0.8))],
+    frames=[go.Frame(name=m, data=[go.Choropleth(z=quadro(m)[0], text=quadro(m)[1])]) for m in MESES])
+fig.update_geos(fitbounds="locations", visible=False)
+fig.update_layout(
+    template="simple_white", width=1150, height=540, margin=dict(l=0, r=0, t=10, b=10),
+    font=dict(size=14),
+    sliders=[dict(active=0, x=0.1, len=0.9, y=0.04, pad=dict(t=0, b=0), ticklen=0, minorticklen=0,
+                  font=dict(color="rgba(0,0,0,0)"),  # rótulos dos passos só no valor atual
+                  currentvalue=dict(prefix="", xanchor="right", offset=12, font=dict(size=22, color="#0b0b0b")),
+                  steps=[dict(label=rotulo(m), method="animate",
+                              args=[[m], dict(mode="immediate", frame=dict(duration=0, redraw=True))])
+                         for m in MESES])],
+    updatemenus=[dict(type="buttons", direction="left", x=0, y=0.04, xanchor="left", yanchor="middle",
+                      buttons=[dict(label="▶", method="animate",
+                                    args=[None, dict(frame=dict(duration=300, redraw=True), fromcurrent=True)]),
+                               dict(label="❚❚", method="animate",
+                                    args=[[None], dict(mode="immediate", frame=dict(duration=0))])])])
+fig.show()
+```
+
+::: {.fonte}
+Incidência mensal por UF (casos por 100 mil habitantes, mês de início dos sintomas), 2018-2020.
+Fonte: SINAN (base preliminar) e população DATASUS.
+:::
+
+::: notes
+Interação: o controle desliza pelos meses; o botão ▶ anima. Passar o mouse mostra casos e incidência.
+Roteiro sugerido: parar em mar/2018 (Roraima), ago/2018 (Amazonas), ago/2019 (São Paulo) e
+deixar correr até 2020 (Pará e Amapá).
+:::
+
+## Surtos recentes
+
+[Figura]
+
+## Demonstração interativa
+
+[Captura ou demonstração ao vivo do painel]
+
+## Síntese das descobertas
+
+- [Descoberta 1]
+- [Descoberta 2]
+- [Descoberta 3]
+
+# Conclusões
+
+## Considerações finais
+
+- [Respostas às perguntas de análise]
+- [Contribuições do trabalho]
+
+## Limitações e trabalhos futuros
+
+- [Limitação]
+- [Trabalho futuro]
+
+## Referências
+
+::: {.smaller}
+- [Referência 1]
+- [Referência 2]
+:::
+
+## Obrigado! {.center}
+
+Perguntas?
+
+[Contatos dos membros]  
+[Link do repositório]
