@@ -1,0 +1,80 @@
+# Resultados: cobertura e casos juntos
+
+```{python}
+import sys
+
+sys.path.insert(0, "graficos")
+from tema import mostrar
+import historico
+import municipios
+import perfil
+```
+
+## Cobertura vacinal e casos no Brasil de 2007 a 2026 {.interativo}
+
+```{python}
+mostrar(historico.serie_nacional())
+```
+
+::: {.fonte}
+Cobertura: SI-PNI (CPNI até 2016, TabNet 2017-2022, nominal + SINASC desde 2023). Casos: SINAN. *2026 parcial (até setembro).
+:::
+
+::: notes
+Recriado a partir de notebooks/12-sarampo-e-vacinacao-no-brasil-2007-2026.ipynb, seções 0 "Fontes e quebras de série" e 1 "Brasil, por ano".
+Trocas de fonte da cobertura (não marcadas no gráfico): CPNI até 2016, TabNet 2017-2022 e base nominal + SINASC desde 2023. Divergência de 2017: o TabNet dá 86,2% para a D1 e o CPNI do FTP, 90,9%; usamos o TabNet, que recebeu as atualizações até 2023.
+Cobertura acima de 100%: a cobertura do SI-PNI é doses aplicadas (por local de aplicação) dividido pela população-alvo, que para 1 ano é o número de nascidos vivos do ano anterior (SINASC). Passa de 100% quando a UF vacina crianças de outras UFs ou fora da idade-alvo, quando o denominador fica abaixo da população real (sub-registro ou migração) e quando há registro em duplicidade. CE e RO têm os maiores valores em 2015-2017 (110% e 107%).
+Atenção: a cobertura de 2024-2026 vem da base nominal, sob a suspeita sobre a 1ª dose (data/referencia/investigacao_divergencias.md).
+:::
+
+## Incidência ao longo da linha da cobertura no Brasil {.interativo}
+
+```{python}
+mostrar(historico.linha_do_tempo_nacional())
+```
+
+::: {.fonte}
+Linha: cobertura D1 no ano. Bolhas: cor = incidência no ano; área = casos confirmados. Fontes: SI-PNI, SINAN e IBGE/DATASUS. *2026 parcial.
+:::
+
+::: notes
+Substitui a dispersão conectada: o tempo fica no eixo x e a incidência entra como cor e tamanho de cada ano. Trocas de fonte da cobertura (não marcadas): CPNI até 2016, TabNet 2017-2022, nominal desde 2023.
+Atenção: a cobertura de 2024-2026 vem da base nominal, sob a suspeita sobre a 1ª dose (data/referencia/investigacao_divergencias.md).
+:::
+
+## Cobertura e incidência nos municípios ano a ano {.interativo}
+
+```{python}
+mostrar(municipios.mapa_bivariado())
+```
+
+::: {.fonte}
+Mapa bivariado: cor = combinação de 3 classes de cobertura D1 e 3 de incidência no ano (legenda 3 × 3). Use a barra para mudar o ano. Fontes: SI-PNI, SINAN e IBGE/DATASUS.
+:::
+
+::: notes
+Novo (coroplético bivariado, técnica multivariada). Tons laranja: cobertura abaixo da meta sem casos; violeta: casos com cobertura na meta; roxo escuro: casos com cobertura baixa.
+Limites lastreados nos dados de 2008-2026 (todos os municípios-ano): cobertura = meta de 95% e a mediana dos municípios-ano abaixo da meta (83,7%), que divide os abaixo da meta em duas metades; incidência = zero e a mediana dos municípios-ano com casos (5,6 por 100 mil), que divide os com casos em duas metades. Os valores são recalculados a cada execução.
+Cobertura municipal: doses aplicadas no município sobre os nascidos vivos do ano anterior; em municípios pequenos oscila muito (de 0% a bem mais de 100%) porque o denominador é pequeno e há vacinação de crianças de municípios vizinhos.
+Atenção: a cobertura de 2024-2026 vem da base nominal, sob a suspeita sobre a 1ª dose (data/referencia/investigacao_divergencias.md).
+:::
+
+## Perfil das UFs em cinco indicadores {.interativo}
+
+```{python}
+mostrar(perfil.coordenadas_paralelas())
+```
+
+::: {.fonte}
+Coordenadas paralelas: uma linha por UF, cada eixo do menor ao maior valor entre as UFs. Em destaque, as 6 UFs
+de maior incidência no surto; o menu troca o destaque por região. Fontes: SI-PNI, SINAN, IBGE (PNAD Contínua 2024).
+:::
+
+::: notes
+Novo (técnica de projeção geométrica), refeito para leitura mais fácil: 5 eixos em vez de 8, destaque de um grupo
+de UFs por vez e hover com os valores de cada UF. Eixos: cobertura D1 média de 2015-2017, incidência acumulada
+de 2018-2020 (log), cobertura D1 média de 2020-2022, abandono D1→D2 médio de 2020-2022 e renda per capita 2024.
+Leitura: linhas que sobem ou descem juntas entre dois eixos vizinhos indicam relação entre os indicadores.
+Ideia das coordenadas paralelas do notebook 13 (arquivado).
+Atenção: a cobertura de 2020-2022 vem do TabNet; não usa a base nominal.
+:::

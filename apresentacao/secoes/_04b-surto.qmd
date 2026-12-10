@@ -1,0 +1,45 @@
+# Resultados: o surto de 2018 a 2022
+
+```{python}
+import sys
+
+sys.path.insert(0, "graficos")
+from tema import mostrar
+import mapa_uf
+import surto
+```
+
+## Incidência mensal de sarampo nos estados {.interativo}
+
+```{python}
+mapa_uf.mostrar()
+```
+
+::: {.fonte}
+Incidência mensal por UF (casos por 100 mil habitantes, mês de notificação), 2007-2026.
+Fonte: SINAN (base preliminar) e população DATASUS.
+:::
+
+::: notes
+Abre nos pequenos múltiplos do recorte jan/2018 a dez/2020; "Animação" volta ao mapa animado. Interação: na barra, as duas marcas verticais definem o início e o fim do recorte e o círculo é o mês
+exibido; o botão ▶ anima só dentro do recorte. "Pequenos múltiplos" mostra um mapa por mês do recorte
+(até 48 meses). Passar o mouse mostra casos e incidência.
+Sequência sugerida (picos de incidência pelo mês de notificação): mar/2018 (Roraima), jul/2018 (Amazonas),
+ago/2019 (São Paulo), mar/2020 (Pará) e jan/2021 (Amapá, fora do recorte inicial: estender o fim da barra).
+Depois, pequenos múltiplos de 2018 e de 2019.
+:::
+
+## Duração e tamanho do surto em cada estado {.interativo}
+
+```{python}
+mostrar(surto.linha_do_tempo_uf())
+```
+
+::: {.fonte}
+Uma linha por UF, do primeiro ao último mês (de notificação) com casos; área da bolha = casos no mês; traço escuro = mês de pico. UFs na ordem em que acumularam 5 casos; total do período entre parênteses. Fonte: SINAN.
+:::
+
+::: notes
+Recriado a partir de notebooks/12-sarampo-e-vacinacao-no-brasil-2007-2026.ipynb, seção 6 "Como o surto se espalhou no tempo" (lá um mapa de calor por semana).
+Ordem: de cima para baixo, a UF que primeiro chegou a 5 casos acumulados no período; as que nunca chegaram a 5 ficam no fim, pela data do primeiro caso. Complementa o mapa: aqui em casos absolutos, mostrando duração, sequência e volume.
+:::

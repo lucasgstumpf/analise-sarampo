@@ -1,0 +1,76 @@
+# Resultados: panorama da vacinação e dos casos
+
+```{python}
+import sys
+
+sys.path.insert(0, "graficos")
+from tema import mostrar
+import historico
+import panorama
+import municipios
+```
+
+## Sarampo nos estados em oito anos entre 1997 e 2026 {.interativo}
+
+```{python}
+mostrar(historico.ondas_sarampo())
+```
+
+::: {.fonte}
+Incidência anual por UF (casos confirmados por 100 mil hab.) nos anos de maior número de casos e nos dois mais
+recentes. Casos: tabela oficial do MS até 2006 e SINAN depois (ano de notificação). População: IBGE/DATASUS.
+:::
+
+::: notes
+Adaptado da "Matriz 1: as ondas espaciais do sarampo" de Breno Ortiz Nalin, notebook 11 arquivado, seção 2. Refeito
+em Plotly com as classes de incidência do tema e títulos só descritivos (ano e total de casos). Estende o panorama
+para antes do recorte de 2007, mostrando a epidemia de 1997.
+:::
+
+## Cobertura e incidência em cada estado de 2007 a 2026 {.interativo}
+
+```{python}
+mostrar(panorama.grade_uf())
+```
+
+::: {.fonte}
+Cartograma hexagonal: cada hexágono é uma UF, na posição aproximada. Cobertura: SI-PNI (CPNI até 2016, TabNet 2017-2022, nominal + SINASC desde 2023). Casos: SINAN. População: IBGE/DATASUS.
+:::
+
+::: notes
+Adaptado do cartograma hexagonal de Breno Ortiz Nalin, notebook 10 arquivado, seção 4: as posições dos hexágonos são as dele (HEX_COORDS); dentro de cada hexágono, a série da UF. Linha azul: cobertura D1 anual da UF; faixa colorida embaixo: incidência do ano nas mesmas classes do mapa. Passar o mouse mostra os valores do ano.
+Atenção: a cobertura de 2024-2026 vem da base nominal, sob a suspeita sobre a 1ª dose (data/referencia/investigacao_divergencias.md).
+:::
+
+## Cobertura da 1ª dose nos estados mês a mês {.interativo}
+
+```{python}
+mostrar(historico.cobertura_uf_mes())
+```
+
+::: {.fonte}
+Cobertura D1 em 12 meses móveis, crianças de 1 ano. Linha "Brasil" no topo; UFs agrupadas por região, na ordem do código do IBGE. Doses: SI-PNI (TabNet até 2022, nominal desde 2023); população-alvo: SINASC.
+:::
+
+::: notes
+Recriado a partir de notebooks/12-sarampo-e-vacinacao-no-brasil-2007-2026.ipynb, seção 4 "Onde a cobertura caiu", segundo gráfico.
+Ordem das UFs: a do código do IBGE (padrão oficial), que já agrupa por região: Norte (RO 11, AC 12, AM 13, RR 14, PA 15, AP 16, TO 17), Nordeste (MA 21 a BA 29), Sudeste (MG 31, ES 32, RJ 33, SP 35), Sul (PR 41, SC 42, RS 43) e Centro-Oeste (MS 50, MT 51, GO 52, DF 53).
+Cobertura acima de 100%: a cobertura do SI-PNI é doses aplicadas (por local de aplicação) dividido pela população-alvo, que para 1 ano é o número de nascidos vivos do ano anterior (SINASC). Passa de 100% quando a UF vacina crianças de outras UFs ou fora da idade-alvo, quando o denominador fica abaixo da população real (sub-registro ou migração) e quando há registro em duplicidade. CE e RO têm os maiores valores em 2015-2017 (110% e 107%).
+Atenção: a cobertura de 2024-2026 vem da base nominal, sob a suspeita sobre a 1ª dose (data/referencia/investigacao_divergencias.md).
+:::
+
+## Trajetórias de cobertura dos municípios {.interativo}
+
+```{python}
+fig, cargas = municipios.pca_trajetorias()
+mostrar(fig)
+```
+
+::: {.fonte}
+Cada ponto é um município, posicionado pela análise de componentes principais (PCA) da sua cobertura D1 anual de 2007 a 2022; cor = incidência em 2018-2020. Fontes: SI-PNI (CPNI e TabNet), SINAN e IBGE/DATASUS.
+:::
+
+::: notes
+Novo (técnica de projeção geométrica). Cada município é um vetor de 16 anos de cobertura (cortada em 150%); o PCA projeta esses vetores em 2 dimensões. Componente 1: nível geral da cobertura (à direita, mais alta em todos os anos). Componente 2: contraste entre antes e depois de 2015 (valores altos = cobertura mais alta antes de 2015 do que depois). Período até 2022 para não misturar a base nominal. Cuidado: o componente 2 pode captar em parte a troca de fonte do CPNI para o TabNet em 2017, e os dois componentes explicam só cerca de um terço da variação.
+Cobertura municipal: doses aplicadas no município sobre os nascidos vivos do ano anterior; em municípios pequenos oscila muito (de 0% a bem mais de 100%) porque o denominador é pequeno e há vacinação de crianças de municípios vizinhos.
+:::

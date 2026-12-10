@@ -203,17 +203,7 @@ $link-color: #1f5f8b;
   color: #3f3f3f;
 }
 
-.reveal .mu-gradiente {
-  width: 260px;
-  height: 10px;
-}
 
-.reveal .mu-ticks {
-  display: flex;
-  justify-content: space-between;
-  width: 260px;
-  font-size: 11px;
-}
 
 .reveal .mu-aviso {
   font-size: 18px;
@@ -225,4 +215,23 @@ $link-color: #1f5f8b;
   font-size: 0.55em;
   line-height: 1.3;
   margin: 0 0 0.6em;
+}
+
+.reveal .mu-classe {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+}
+
+.reveal .mu-classe i {
+  display: inline-block;
+  width: 14px;
+  height: 10px;
+  border: 1px solid #d9d8d2;
+}
+
+.reveal .mapa-casos {
+  font-size: 14px;
+  color: #0b0b0b;
 }

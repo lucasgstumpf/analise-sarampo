@@ -30,6 +30,12 @@ format:
 
 {{< include secoes/_03-tecnicas.qmd >}}
 
-{{< include secoes/_04-resultados.qmd >}}
+{{< include secoes/_04a-panorama.qmd >}}
+
+{{< include secoes/_04b-surto.qmd >}}
+
+{{< include secoes/_04c-cobertura-e-casos.qmd >}}
+
+{{< include secoes/_04d-2025-2026.qmd >}}
 
 {{< include secoes/_05-conclusao.qmd >}}

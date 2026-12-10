@@ -15,5 +15,6 @@
 
 ## Limitações dos dados
 
-- [Lacuna 1]
+- 2026 parcial: o SINAN extraído vai até as notificações de 23/09/2026 (será atualizado com a reexecução da
+  pipeline do SINAN)
 - [Lacuna 2]

@@ -102,10 +102,8 @@
       });
       html += "</svg></figure>";
     }
-    const leg = D.legenda.join(",");
-    html += `</div><div class="mu-legenda"><span>casos por 100 mil hab.</span>
-      <div><div class="mu-gradiente" style="background: linear-gradient(to right, ${leg})"></div>
-      <div class="mu-ticks"><span>0 a 0,01</span><span>0,1</span><span>1</span><span>10</span><span>100</span></div></div></div>`;
+    const leg = D.legenda.map(([c, r]) => `<span class="mu-classe"><i style="background:${c}"></i>${r}</span>`).join("");
+    html += `</div><div class="mu-legenda"><span>casos por 100 mil hab.</span>${leg}</div>`;
     multiplos.innerHTML = html;
   }
 
@@ -176,4 +174,6 @@
     }));
 
   desenharBarra();
+  // abre nos pequenos múltiplos do recorte inicial; o botão "Animação" volta ao mapa animado
+  raiz.querySelector('[data-modo="multiplos"]').click();
 })();

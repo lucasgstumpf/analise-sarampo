@@ -1,0 +1,70 @@
+# Resultados: 2025 e 2026
+
+```{python}
+import sys
+
+sys.path.insert(0, "graficos")
+from tema import mostrar
+import vacinacao
+import atualidade
+```
+
+## Variação das doses aplicadas entre anos nos estados {.interativo}
+
+```{python}
+mostrar(vacinacao.variacao_doses())
+```
+
+::: {.fonte}
+Doses de vacinas contra o sarampo por mil habitantes, de janeiro a setembro de cada ano, comparadas com o ano
+anterior. Use o menu para escolher os anos. Fontes: SI-PNI (TabNet até 2019, nominal desde 2020) e IBGE/DATASUS.
+:::
+
+::: notes
+Adaptado do mapa "2026 x 2025: onde a vacinação cresceu ou caiu" de Lucas Gaspar Stumpf, notebook 9 arquivado,
+seção 6: mapa e ranking lado a lado, agora para qualquer par de anos consecutivos e em doses por mil habitantes.
+Atenção: a comparação 2020 × 2019 cruza a troca de fonte das doses (TabNet → base nominal).
+:::
+
+## Casos de 2025 e 2026 nos municípios {.interativo}
+
+```{python}
+atualidade.mapa_casos()
+```
+
+::: {.fonte}
+Um glifo por caso, no município de residência: forma = idade, preenchimento = histórico vacinal, contorno escuro = hospitalizado, ponto central = não autóctone do município. Fonte: SINAN, notificações até set/2026.
+:::
+
+::: notes
+Substitui a seção 9 do notebook 12 (casos por idade). A barra recorta o período pelo mês de notificação. O hover não mostra data exata, idade exata, sexo nem raça/cor, para não identificar pessoas em municípios pequenos. Limite: o SINAN do FTP vai até set/2026 e tem 47 casos em 2026, contra 75 do Ministério da Saúde até 8/12; o surto do Amazonas (31 casos em surto ativo) ainda não aparece.
+:::
+
+## Casos de 2025 e 2026 por raça/cor e idade {.interativo}
+
+```{python}
+mostrar(atualidade.icones_casos())
+```
+
+::: {.fonte}
+Um quadrado por caso; linhas = raça/cor, colunas = faixa etária (total entre parênteses); cor = histórico vacinal. Fonte: SINAN, notificações até set/2026.
+:::
+
+::: notes
+Novo (técnica iconográfica: gráfico de ícones). Raça/cor do SINAN: 1 branca, 2 preta, 3 amarela, 4 parda, 5 indígena, 9 ignorada.
+:::
+
+## Focos de 2025 e 2026 e a cobertura local {.interativo}
+
+```{python}
+mostrar(atualidade.focos_recentes())
+```
+
+::: {.fonte}
+UFs com 5 casos ou mais em 2025-2026 (o Amazonas entra com a atualização do SINAN). Cima: casos por semana de notificação (SINAN, até set/2026). Baixo: cobertura D1 da UF e dos municípios com casos (SI-PNI nominal + SINASC).
+:::
+
+::: notes
+Será expandido com a reexecução do SINAN (arquivo de 2026 atualizado no FTP em 01/12/2026), para incluir o surto do Amazonas. Novo; substitui a seção 10 do notebook 12 (capital paulista). Os municípios com casos são somados (doses e população-alvo) antes de calcular a cobertura.
+Atenção: a cobertura de 2024-2026 vem da base nominal, sob a suspeita sobre a 1ª dose (data/referencia/investigacao_divergencias.md).
+:::
