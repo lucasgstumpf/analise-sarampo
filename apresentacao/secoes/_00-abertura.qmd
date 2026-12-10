@@ -1,0 +1,28 @@
+## {.center}
+
+::: {.pergunta}
+A queda da cobertura vacinal veio antes da volta do sarampo ao Brasil?  
+E ela explica onde o surto foi mais intenso?
+:::
+
+::: {.fragment .apoio}
+2007-2026 · 27 UFs e 5.570 municípios · SI-PNI e SINAN (DATASUS)
+:::
+
+::: notes
+Pergunta norteadora: abrir com ela e voltar a ela nas conclusões.
+A primeira parte é sobre o tempo (ordem dos acontecimentos); a segunda é sobre o espaço
+(onde a cobertura era menor, houve mais casos?).
+:::
+
+## Roteiro
+
+1. Introdução
+2. Fundamentação teórica
+3. Dados e sistema
+4. Resultados
+5. Conclusões
+
+::: notes
+[Tempo previsto da apresentação: __ min. Quem apresenta cada parte.]
+:::

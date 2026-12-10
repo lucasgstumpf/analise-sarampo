@@ -1,0 +1,21 @@
+# Dados e sistema
+
+## Fontes de dados
+
+- [SI-PNI: o que contém e período]
+- [SINAN: o que contém e período]
+- [IBGE / SINASC / outras]
+
+## Pipeline de preparação
+
+[Diagrama da pipeline]
+
+## Ferramentas e bibliotecas
+
+- [Linguagem e bibliotecas]
+- [Ambiente interativo]
+
+## Limitações dos dados
+
+- [Lacuna 1]
+- [Lacuna 2]

@@ -1,0 +1,55 @@
+# Resultados
+
+## Panorama nacional
+
+[Figura]
+
+::: notes
+[Achado principal desta figura]
+:::
+
+## Visão por UF
+
+[Figura]
+
+## Visão por município
+
+[Figura]
+
+## Incidência mensal de sarampo por UF {.interativo}
+
+```{python}
+import sys
+
+sys.path.insert(0, "graficos")
+import mapa_uf
+
+mapa_uf.mostrar()
+```
+
+::: {.fonte}
+Incidência mensal por UF (casos por 100 mil habitantes, mês de início dos sintomas), 2007-2026.
+Fonte: SINAN (base preliminar) e população DATASUS.
+:::
+
+::: notes
+Interação: na barra, as duas marcas verticais definem o início e o fim do recorte e o círculo é o mês
+exibido; o botão ▶ anima só dentro do recorte. "Pequenos múltiplos" mostra um mapa por mês do recorte
+(até 48 meses). Passar o mouse mostra casos e incidência.
+Roteiro sugerido: recorte jan/2018 a dez/2020; parar em mar/2018 (Roraima), ago/2018 (Amazonas),
+ago/2019 (São Paulo) e deixar correr até 2020 (Pará e Amapá). Depois, pequenos múltiplos de 2018 e de 2019.
+:::
+
+## Surtos recentes
+
+[Figura]
+
+## Demonstração interativa
+
+[Captura ou demonstração ao vivo do painel]
+
+## Síntese das descobertas
+
+- [Descoberta 1]
+- [Descoberta 2]
+- [Descoberta 3]

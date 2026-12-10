@@ -1,0 +1,36 @@
+# Introdução
+
+## Contexto
+
+:::: {.columns}
+::: {.column width="50%"}
+### 2007-2016
+Cobertura da 1ª dose **na meta de 95%** em todos os anos  
+Em 2016, **1 caso** confirmado
+:::
+::: {.column width="50%"}
+### 2017-2019
+Cobertura da 1ª dose em **86,2%** (2017)  
+**9.319** casos em 2018 e **21.741** em 2019
+:::
+::::
+
+::: {.fonte}
+Fonte: SI-PNI (cobertura D1, CPNI até 2016 e TabNet a partir de 2017) e SINAN (casos confirmados).
+Parte da queda de 2017 vem da troca de fonte (pelo CPNI, 90,9%).
+:::
+
+::: notes
+[Notas do apresentador]
+:::
+
+## Motivação e objetivo
+
+- [Por que olhar cobertura × incidência no espaço e no tempo]
+- [Objetivo do trabalho]
+
+## Perguntas de análise
+
+1. [Pergunta 1]
+2. [Pergunta 2]
+3. [Pergunta 3]

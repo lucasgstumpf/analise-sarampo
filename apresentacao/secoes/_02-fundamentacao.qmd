@@ -1,0 +1,18 @@
+# Fundamentação teórica
+
+## Análise visual de dados
+
+- [Conceitos da disciplina que embasam o trabalho]
+
+## Técnicas de visualização utilizadas
+
+| Técnica | Para quê |
+|---|---|
+| [Técnica 1] | [Objetivo] |
+| [Técnica 2] | [Objetivo] |
+| [Técnica 3] | [Objetivo] |
+
+## Trabalhos relacionados
+
+- [Referência 1]
+- [Referência 2]

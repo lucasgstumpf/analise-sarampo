@@ -1,0 +1,25 @@
+# Conclusões
+
+## Considerações finais
+
+- [Respostas às perguntas de análise]
+- [Contribuições do trabalho]
+
+## Limitações e trabalhos futuros
+
+- [Limitação]
+- [Trabalho futuro]
+
+## Referências
+
+::: {.smaller}
+- [Referência 1]
+- [Referência 2]
+:::
+
+## Obrigado! {.center}
+
+Perguntas?
+
+[Contatos dos membros]  
+[Link do repositório]
