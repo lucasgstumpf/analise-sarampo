@@ -12,9 +12,64 @@
 
 ## Referências
 
-::: {.smaller}
-- [Referência 1]
-- [Referência 2]
+::: {.referencias}
+BRASIL. Ministério da Saúde. **Calendário de Vacinação**. Brasília, DF: Ministério da Saúde, [s.d.].
+Disponível em: <https://www.gov.br/saude/pt-br/vacinacao/calendario>. Acesso em: 10 dez. 2026.
+
+BRASIL. Ministério da Saúde. Brasil mantém eliminação do sarampo após avanço da doença em países das
+Américas. Brasília, DF, 17 nov. 2026. Disponível em: <https://www.gov.br/saude/pt-br/assuntos/noticias/2026/novembro/brasil-mantem-eliminacao-do-sarampo-apos-avanco-da-doenca-em-paises-das-americas>. Acesso em: 10 dez. 2026.
+
+BRASIL. Ministério da Saúde. **Guia de Vigilância em Saúde**: sarampo. 6. ed. rev. Brasília, DF:
+Ministério da Saúde, 2022. Disponível em: <https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/sarampo/guia-de-vigilancia-em-saude-_-sarampo.pdf/view>. Acesso em: 10 dez. 2026.
+
+BRASIL. Ministério da Saúde. **Sarampo**. Brasília, DF: Ministério da Saúde, [2025]. Disponível em:
+<https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/sarampo>. Acesso em: 10 dez. 2026.
+
+BRASIL. Ministério da Saúde. **Situação Epidemiológica do Sarampo**. Brasília, DF: Ministério da Saúde,
+2026. Disponível em: <https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/sarampo/situacao-epidemiologica>. Acesso em: 10 dez. 2026.
+
+DOMINGUES, C. M. A. S. et al. 46 anos do Programa Nacional de Imunizações: uma história repleta de
+conquistas e desafios a serem superados. **Cadernos de Saúde Pública**, v. 36, supl. 2, e00222919, 2020.
+DOI: <https://doi.org/10.1590/0102-311X00222919>.
+
+GODIN, A. et al. Municipality-level measles, mumps, and rubella (MMR) vaccine coverage and deprivation
+in Brazil: a nationwide ecological study, 2006 to 2020. **PLOS Global Public Health**, v. 3, n. 8,
+e0002027, 2023. DOI: <https://doi.org/10.1371/journal.pgph.0002027>.
+
+GUERRA, F. M. et al. The basic reproduction number (R0) of measles: a systematic review.
+**The Lancet Infectious Diseases**, v. 17, n. 12, p. e420-e428, 2017.
+DOI: <https://doi.org/10.1016/S1473-3099(17)30307-9>.
+
+:::
+
+## Referências (cont.)
+
+::: {.referencias}
+MOURA, L. L.; NETO, M.; SOUZA-SANTOS, R. Tendência temporal da taxa de abandono e da cobertura da
+vacina tríplice viral no Brasil, 2014-2021. **Epidemiologia e Serviços de Saúde**, v. 32, n. 3, e2023117,
+2023. DOI: <https://doi.org/10.1590/S2237-96222023000300004.pt>.
+
+MOURA, L. L.; NETO, M.; SOUZA-SANTOS, R. Heterogeneidade espaço-temporal dos indicadores de imunização
+da vacina tríplice viral em crianças no Brasil. **Revista Panamericana de Salud Pública**, v. 48, e34,
+2024. DOI: <https://doi.org/10.26633/RPSP.2024.34>.
+
+ORGANIZAÇÃO MUNDIAL DA SAÚDE. **ICD-10 Version:2019**: International Statistical Classification of
+Diseases and Related Health Problems 10th Revision. Genebra: OMS, 2019. Disponível em:
+<https://icd.who.int/browse10/2019/en#/B00-B09>. Acesso em: 10 dez. 2026.
+
+ORGANIZAÇÃO MUNDIAL DA SAÚDE. **Guia de Referência da CID-11**. Versão 2024-01. Genebra: OMS, 2024.
+Disponível em: <https://icdcdn.who.int/static/releasefiles/2024-01/ICD-11-Reference-Guide-2024-01-pt.pdf>.
+Acesso em: 10 dez. 2026.
+
+ORGANIZAÇÃO PAN-AMERICANA DA SAÚDE. OPAS verifica que o Brasil é mais uma vez um país livre do
+sarampo. **OPAS**, Brasília, 12 nov. 2024. Disponível em:
+<https://www.paho.org/pt/noticias/12-11-2024-opas-verifica-que-brasil-e-mais-uma-vez-um-pais-livre-do-sarampo>.
+Acesso em: 10 dez. 2026.
+
+SATO, A. P. S. et al. Vacinação do sarampo no Brasil: onde estivemos e para onde vamos?
+**Ciência & Saúde Coletiva**, v. 28, n. 2, p. 351-362, 2023. DOI: <https://doi.org/10.1590/1413-81232023282.19172022>.
+
+[Demais referências]
 :::
 
 ## Obrigado! {.center}

@@ -1,8 +1,8 @@
 ## {.center}
 
 ::: {.pergunta}
-A queda da cobertura vacinal veio antes da volta do sarampo ao Brasil?  
-E ela explica onde o surto foi mais intenso?
+A queda da cobertura vacinal precede da volta do sarampo ao Brasil?  
+A queda da cobertura vacinal sugere onde o surto foi mais intenso?
 :::
 
 ::: {.fragment .apoio}
@@ -15,7 +15,7 @@ A primeira parte é sobre o tempo (ordem dos acontecimentos); a segunda é sobre
 (onde a cobertura era menor, houve mais casos?).
 :::
 
-## Estrutura
+## Visão geral
 
 1. Introdução: o sarampo e o contexto brasileiro
 2. Dados: obtenção, pipeline e limitações

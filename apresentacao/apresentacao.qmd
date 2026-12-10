@@ -1,6 +1,6 @@
 ---
 title: "Análise Visual Espaço-Temporal da Relação entre Cobertura Vacinal e Incidência de Sarampo no Brasil"
-subtitle: "Análise visual da cobertura vacinal e da incidência de sarampo no Brasil"
+subtitle: "Uma abordagem com mapas coropléticos, séries temporais e pequenos múltiplos [SUBSTITUIR]"
 author: "Breno Ortiz Nalin · Ígor José Rodrigues · Lucas Gaspar Stumpf"
 institute: "Análise Visual de Dados · Prof. Danilo Medeiros Eler · PPGCC/UNESP · 30/11/2026"
 lang: pt-BR

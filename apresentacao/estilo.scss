@@ -219,3 +219,10 @@ $link-color: #1f5f8b;
   font-size: 18px;
   color: #3f3f3f;
 }
+
+/* Lista de referências (ABNT): fonte menor para caberem várias no slide */
+.reveal .referencias p {
+  font-size: 0.55em;
+  line-height: 1.3;
+  margin: 0 0 0.6em;
+}

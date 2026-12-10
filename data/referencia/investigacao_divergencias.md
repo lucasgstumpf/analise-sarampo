@@ -67,3 +67,47 @@ exportável). As diferenças acima estão em `divergencias_conhecidas.csv` (2017
 0,1 p.p.). As tabelas `gold_hist_*` e `gold_cobertura_nominal_*` continuam com os valores
 calculados das bases, para comparação. Atenção na análise: há uma troca de fonte entre 2022
 (TabNet) e 2023 (nominal).
+
+# Checagem com fontes externas da apresentação (10/12/2026)
+
+Números citados na introdução da apresentação (estudos publicados e fontes oficiais) comparados
+com a gold. Só entram os que caem no recorte 2007-2026.
+
+**Batem (diferença de até 2 p.p. ou poucos casos):**
+
+| afirmação externa | fonte | gold |
+|---|---|---|
+| cobertura acima de 95% entre 1990 e 2016 | Moura, Neto e Souza-Santos (2024) | D1 entre 95,41% e 112,80% em 2007-2016 (CPNI) |
+| 85% em 2017 | Moura, Neto e Souza-Santos (2024) | D1 86,24% (TabNet) |
+| 92,6% D1 e 76,9% D2 em 2018 | Domingues et al. (2020) | 92,61% e 76,89% (TabNet) |
+| D2 de 91,0% (2014) para 54,4% (2021) | Moura, Neto e Souza-Santos (2023) | 92,88% e 53,20% (TabNet; nominal 2021: 55,37%) |
+| 81% em 2022 | OPAS (2024) | D1 80,70% (TabNet) |
+| mais de 21.700 casos em 2019 | OPAS (2024) | 21.741 (SINAN); 21.704 (tabela oficial do MS) |
+| reintrodução em 2018 pela região Norte | Sato et al. (2023) | primeiros casos em RR e AM, fev/2018 |
+| último caso endêmico em jun/2022 | OPAS (2024) | último caso do AP em 2022-06; depois, casos isolados em RN (ago) e PE (set) |
+| menos da metade dos municípios na meta em 2020 | Godin et al. (2023) | 44,67% dos municípios com D1 >= 95% |
+| 38 casos em 2025 | MS, página "Situação Epidemiológica" (dez/2026) | 41 (SINAN); 38 (tabela oficial do MS) |
+
+**Pequenas diferenças, explicáveis:**
+
+- 87% em 2023 (OPAS, 2024) contra 89,66% na gold. 2023 é o primeiro ano da base nominal + SINASC
+  na série, e em 2022 essa base já dava 6,8 p.p. acima do TabNet (ver seção anterior).
+- Queda de 2,7% ao ano no número de vacinados com a tríplice viral em 2006-2016 (Arroyo et al.,
+  2020): no total nacional de doses D1 da gold, a tendência log-linear é de -0,4% ao ano. O
+  estudo trabalha por município; o número foi retirado das notas da apresentação.
+- 75 casos em 2026 até a SE 49 (página de situação epidemiológica do MS) contra 47 (SINAN) e 61
+  (tabela oficial) na gold, que tem dados até setembro (9 meses).
+
+**Ponto de atenção (a investigar): D1 da base nominal em 2024-2025.**
+
+| ano | MS (fonte) | gold D1 / D2 |
+|---|---|---|
+| 2024 | D1 95,7% e D2 80,3% (nota técnica conjunta do MS, 2025) | 85,29% / 81,56% |
+| 2025 | D1 92,9% e D2 78,3% (notícia do MS, jul/2026); preliminar 91,2% e 74,6% na nota técnica | 85,98% / 79,93% |
+
+A D2 bate, mas a D1 fica de 7 a 10 p.p. abaixo. Na gold, as doses D1 caem de 2,30 milhões
+(2023) para 2,16 milhões (2024), enquanto as D2 sobem de 1,72 para 2,07 milhões. Hipóteses:
+mudança na classificação da dose (descrição ou ordem) nos registros a partir de 2024, D1
+aplicada por outro imunobiológico ou fora da faixa de 1 ano, ou efeito da remoção de D1
+repetidas. Os valores do MS vieram de trechos de busca e precisam ser conferidos nos documentos
+originais antes de qualquer mudança na pipeline.
