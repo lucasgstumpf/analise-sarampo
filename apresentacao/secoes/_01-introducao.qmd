@@ -1,5 +1,11 @@
 # Introdução
 
+## O sarampo
+
+- [Doença: agente, transmissão e gravidade]
+- [Vacina tríplice viral: esquema de doses e meta de cobertura de 95%]
+- [Eliminação nas Américas e certificado do Brasil (2016)]
+
 ## Contexto
 
 :::: {.columns}
@@ -24,13 +30,7 @@ Parte da queda de 2017 vem da troca de fonte (pelo CPNI, 90,9%).
 [Notas do apresentador]
 :::
 
-## Motivação e objetivo
+## Objetivo
 
-- [Por que olhar cobertura × incidência no espaço e no tempo]
-- [Objetivo do trabalho]
-
-## Perguntas de análise
-
-1. [Pergunta 1]
-2. [Pergunta 2]
-3. [Pergunta 3]
+- [O que o trabalho investiga: cobertura vacinal × incidência no tempo e no espaço]
+- [Perguntas de análise]

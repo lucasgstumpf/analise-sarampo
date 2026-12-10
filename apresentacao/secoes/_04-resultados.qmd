@@ -1,20 +1,16 @@
 # Resultados
 
-## Panorama nacional
+## Cobertura vacinal e casos no Brasil
 
-[Figura]
+[Visualização exploratória a definir]
 
 ::: notes
-[Achado principal desta figura]
+[O que a visualização mostra]
 :::
 
-## Visão por UF
+## Cobertura vacinal por UF
 
-[Figura]
-
-## Visão por município
-
-[Figura]
+[Visualização exploratória a definir]
 
 ## Incidência mensal de sarampo por UF {.interativo}
 
@@ -40,16 +36,10 @@ Roteiro sugerido: recorte jan/2018 a dez/2020; parar em mar/2018 (Roraima), ago/
 ago/2019 (São Paulo) e deixar correr até 2020 (Pará e Amapá). Depois, pequenos múltiplos de 2018 e de 2019.
 :::
 
-## Surtos recentes
+## Cobertura vacinal e incidência por município
 
-[Figura]
+[Visualização exploratória a definir]
 
-## Demonstração interativa
+## [Outras visualizações exploratórias]
 
-[Captura ou demonstração ao vivo do painel]
-
-## Síntese das descobertas
-
-- [Descoberta 1]
-- [Descoberta 2]
-- [Descoberta 3]
+[Visualização exploratória a definir]

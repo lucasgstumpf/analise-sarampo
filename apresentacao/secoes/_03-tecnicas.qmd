@@ -1,0 +1,13 @@
+# Técnicas de visualização
+
+## Técnicas utilizadas
+
+| Técnica | Para quê |
+|---|---|
+| [Técnica 1] | [Objetivo] |
+| [Técnica 2] | [Objetivo] |
+| [Técnica 3] | [Objetivo] |
+
+::: notes
+[Fundamentação breve: só o necessário para entender as visualizações dos resultados.]
+:::

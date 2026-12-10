@@ -26,10 +26,10 @@ format:
 
 {{< include secoes/_01-introducao.qmd >}}
 
-{{< include secoes/_02-fundamentacao.qmd >}}
+{{< include secoes/_02-dados-e-pipeline.qmd >}}
 
-{{< include secoes/_03-dados-e-sistema.qmd >}}
+{{< include secoes/_03-tecnicas.qmd >}}
 
 {{< include secoes/_04-resultados.qmd >}}
 
-{{< include secoes/_05-conclusoes.qmd >}}
+{{< include secoes/_05-conclusao.qmd >}}

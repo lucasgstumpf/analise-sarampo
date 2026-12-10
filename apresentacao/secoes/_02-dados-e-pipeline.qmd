@@ -1,0 +1,19 @@
+# Dados
+
+## Fontes e obtenção
+
+- [SI-PNI: doses aplicadas e cobertura; período e como foi baixado]
+- [SINAN: casos notificados e confirmados; período e como foi baixado]
+- [IBGE e população: malhas e denominadores]
+
+## Pipeline
+
+[Diagrama da pipeline: bronze, silver e gold]
+
+- [Principais etapas de limpeza e integração]
+- [Ferramentas e bibliotecas]
+
+## Limitações dos dados
+
+- [Lacuna 1]
+- [Lacuna 2]

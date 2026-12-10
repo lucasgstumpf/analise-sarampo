@@ -15,13 +15,13 @@ A primeira parte é sobre o tempo (ordem dos acontecimentos); a segunda é sobre
 (onde a cobertura era menor, houve mais casos?).
 :::
 
-## Roteiro
+## Estrutura
 
-1. Introdução
-2. Fundamentação teórica
-3. Dados e sistema
+1. Introdução: o sarampo e o contexto brasileiro
+2. Dados: obtenção, pipeline e limitações
+3. Técnicas de visualização
 4. Resultados
-5. Conclusões
+5. Conclusão
 
 ::: notes
 [Tempo previsto da apresentação: __ min. Quem apresenta cada parte.]

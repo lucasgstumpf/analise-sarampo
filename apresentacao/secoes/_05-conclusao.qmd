@@ -1,9 +1,9 @@
-# Conclusões
+# Conclusão
 
-## Considerações finais
+## Síntese
 
 - [Respostas às perguntas de análise]
-- [Contribuições do trabalho]
+- [O que as visualizações mostraram]
 
 ## Limitações e trabalhos futuros
 
