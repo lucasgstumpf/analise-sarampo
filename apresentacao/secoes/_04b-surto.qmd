@@ -11,6 +11,10 @@ import surto
 
 ## Incidência mensal de sarampo nos estados {.interativo}
 
+::: {.como-ler}
+Um mapa por mês, mais escuro = mais incidência; arraste as marcas da barra para mudar o período ou use Animação.
+:::
+
 ```{python}
 mapa_uf.mostrar()
 ```
@@ -30,6 +34,10 @@ Depois, pequenos múltiplos de 2018 e de 2019.
 :::
 
 ## Duração e tamanho do surto em cada estado {.interativo}
+
+::: {.como-ler}
+Cada linha é um estado, do primeiro ao último mês com casos; bolha maior = mais casos naquele mês.
+:::
 
 ```{python}
 mostrar(surto.linha_do_tempo_uf())

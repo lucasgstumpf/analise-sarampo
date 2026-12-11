@@ -235,3 +235,68 @@ $link-color: #1f5f8b;
   font-size: 14px;
   color: #0b0b0b;
 }
+
+/* Seção "Dados": pipeline medalhão */
+.reveal .tabela-compacta table {
+  font-size: 0.6em;
+}
+
+.reveal .medalhao {
+  display: flex;
+  align-items: stretch;
+  gap: 0.4em;
+  margin-top: 0.6em;
+}
+
+.reveal .medalhao .camada {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0.5em 0.7em;
+  border-radius: 8px;
+  border-top: 8px solid;
+  background: #f6f5f2;
+  font-size: 0.62em;
+  display: flex;
+  flex-direction: column;
+}
+
+.reveal .medalhao .camada p {
+  margin: 0 0 0.3em;
+  color: #52514e;
+}
+
+.reveal .medalhao .nome {
+  display: block;
+  font-size: 1.5em;
+  font-weight: 600;
+  color: #222;
+}
+
+.reveal .medalhao .camada ul {
+  margin: 0 0 0.4em 1em;
+  flex: 1;
+}
+
+.reveal .medalhao .bronze { border-top-color: #a86b32; }
+.reveal .medalhao .silver { border-top-color: #9a9ca0; }
+.reveal .medalhao .gold   { border-top-color: #c9a227; }
+
+.reveal .medalhao .tamanho {
+  display: block;
+  font-size: 1.8em;
+  font-weight: 600;
+}
+
+.reveal .medalhao .seta {
+  align-self: center;
+  font-size: 1.4em;
+  color: #898781;
+}
+
+/* Linha de "como ler" logo abaixo do título dos gráficos */
+.reveal .como-ler {
+  margin: -0.4em 0 0;
+  font-size: 0.5em;
+  line-height: 1.2;
+  color: #52514e;
+}

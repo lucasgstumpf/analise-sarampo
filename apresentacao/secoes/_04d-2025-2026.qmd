@@ -11,6 +11,10 @@ import atualidade
 
 ## Variação das doses aplicadas entre anos nos estados {.interativo}
 
+::: {.como-ler}
+Mapa e ranking mostram a mesma variação: azul = mais doses que no ano anterior, laranja = menos.
+:::
+
 ```{python}
 mostrar(vacinacao.variacao_doses())
 ```
@@ -28,6 +32,10 @@ Atenção: a comparação 2020 × 2019 cruza a troca de fonte das doses (TabNet 
 
 ## Casos de 2025 e 2026 nos municípios {.interativo}
 
+::: {.como-ler}
+Cada símbolo é um caso no seu município: a forma indica a idade e a cor, se a pessoa era vacinada.
+:::
+
 ```{python}
 atualidade.mapa_casos()
 ```
@@ -42,6 +50,10 @@ Substitui a seção 9 do notebook 12 (casos por idade). A barra recorta o perío
 
 ## Casos de 2025 e 2026 por raça/cor e idade {.interativo}
 
+::: {.como-ler}
+Cada quadrado é um caso, por raça/cor (linhas) e faixa etária (colunas); a cor indica o histórico vacinal.
+:::
+
 ```{python}
 mostrar(atualidade.icones_casos())
 ```
@@ -55,6 +67,10 @@ Novo (técnica iconográfica: gráfico de ícones). Raça/cor do SINAN: 1 branca
 :::
 
 ## Focos de 2025 e 2026 e a cobertura local {.interativo}
+
+::: {.como-ler}
+Uma coluna por estado: em cima, casos por semana; embaixo, a cobertura do estado e a dos municípios com casos.
+:::
 
 ```{python}
 mostrar(atualidade.focos_recentes())

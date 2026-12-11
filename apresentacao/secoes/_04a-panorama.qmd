@@ -29,6 +29,10 @@ para antes do recorte de 2007, mostrando a epidemia de 1997.
 
 ## Cobertura e incidência em cada estado de 2007 a 2026 {.interativo}
 
+::: {.como-ler}
+Cada hexágono é um estado: a linha azul é a cobertura ano a ano (tracejado = meta de 95%) e a faixa embaixo, a incidência.
+:::
+
 ```{python}
 mostrar(panorama.grade_uf())
 ```
@@ -43,6 +47,10 @@ Atenção: a cobertura de 2024-2026 vem da base nominal, sob a suspeita sobre a 
 :::
 
 ## Cobertura da 1ª dose nos estados mês a mês {.interativo}
+
+::: {.como-ler}
+Cada linha é um estado e cada coluna, um mês: azul = na meta, laranja e vermelho = abaixo dela.
+:::
 
 ```{python}
 mostrar(historico.cobertura_uf_mes())
@@ -60,6 +68,10 @@ Atenção: a cobertura de 2024-2026 vem da base nominal, sob a suspeita sobre a 
 :::
 
 ## Trajetórias de cobertura dos municípios {.interativo}
+
+::: {.como-ler}
+Pontos próximos = municípios com trajetória de cobertura parecida; à direita, cobertura mais alta; cor = incidência no surto.
+:::
 
 ```{python}
 fig, cargas = municipios.pca_trajetorias()

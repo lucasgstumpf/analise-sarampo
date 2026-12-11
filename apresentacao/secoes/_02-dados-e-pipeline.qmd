@@ -2,19 +2,96 @@
 
 ## Fontes e obtenção
 
-- [SI-PNI: doses aplicadas e cobertura; período e como foi baixado]
-- [SINAN: casos notificados e confirmados; período e como foi baixado]
-- [IBGE e população: malhas e denominadores]
+::: {.tabela-compacta}
+| Fonte | O que traz | Período | Como chega |
+|---|---|---|---|
+| **SINAN** (ficha EXAN) | notificações de sarampo e rubéola, com classificação final | 2007-2026 | FTP DATASUS, `.dbc` anual |
+| **SI-PNI agregado** (CPNI e DPNI) | cobertura anual e doses mensais por município | 1994-2019 | FTP DATASUS, `.dbf` anual |
+| **SI-PNI nominal** (RNDS) | cada dose aplicada, anonimizada: 61 milhões com componente sarampo | 2020-2026 | S3 do Ministério da Saúde, `.zip` mensal de 1 a 5 GB |
+| **SINASC** | nascidos vivos por município (população-alvo da cobertura) | 1994-2026 | FTP DATASUS, `.dbc` |
+| **IBGE e DATASUS** | população por município e idade, malhas das UFs e dos municípios | 1994-2026 | API do IBGE e FTP DATASUS |
+| **Referências oficiais** | TabNet (cobertura e doses) e tabela de casos do MS | 1990-2026 | consultas salvas em `data/referencia/` |
+:::
+
+::: {.fonte}
+O SI-PNI agregado foi descontinuado em 2019 e a base nominal começa em 2020; o TabNet cobre a emenda.
+:::
+
+::: notes
+Quatro sistemas do DATASUS mais o IBGE, todos baixados por código (nada manual). As referências oficiais
+não entram na análise: servem para conferir os números da pipeline.
+SI-PNI nominal: 81 meses (jan/2020 a set/2026), 61.034.923 doses de 39,2 milhões de pacientes distintos.
+:::
 
 ## Pipeline
 
-[Diagrama da pipeline: bronze, silver e gold]
+Arquitetura medalhão em Python: cada camada lê só a anterior
 
-- [Principais etapas de limpeza e integração]
-- [Ferramentas e bibliotecas]
+:::::: {.medalhao}
+::::: {.camada .bronze}
+[Bronze]{.nome}
+
+dado como veio da fonte
+
+- download automático das fontes
+- `.dbc` do DATASUS descompactado
+
+[35 GB]{.tamanho}
+:::::
+
+::::: {.seta}
+→
+:::::
+
+::::: {.camada .silver}
+[Silver]{.nome}
+
+dado limpo
+
+- colunas legíveis e tipadas
+- duplicatas e diluentes fora
+
+[8,9 GB]{.tamanho}
+:::::
+
+::::: {.seta}
+→
+:::::
+
+::::: {.camada .gold}
+[Gold]{.nome}
+
+pronto para análise
+
+- 53 tabelas agregadas
+- cobertura × casos × população
+
+[19 MB]{.tamanho}
+:::::
+::::::
+
+::: {.apoio}
+Dados armazenados no **Azure Blob Storage** · gold conferida com os números oficiais do Ministério da Saúde
+:::
+
+::: {.fonte}
+Tamanhos na execução com data de corte em 01/12/2026. Todos os gráficos desta apresentação leem a gold.
+:::
+
+::: notes
+A ideia central: a bronze guarda o dado bruto (dá para refazer tudo sem voltar ao DATASUS), a silver limpa e
+a gold agrega. De 35 GB chegamos a 19 MB.
+Detalhes, se perguntarem: 22 passos numerados em pipeline/; o .dbc do DATASUS é descomprimido por código
+próprio (a biblioteca usual não instala no Windows); a base nominal (61 milhões de doses) é processada em
+partes com DuckDB; a validação compara 2.506 valores de casos, óbitos e cobertura com o MS, sem divergência
+sem explicação; 26 testes automáticos cobrem as regras críticas.
+:::
 
 ## Limitações dos dados
 
-- 2026 parcial: o SINAN extraído vai até as notificações de 23/09/2026 (será atualizado com a reexecução da
-  pipeline do SINAN)
-- [Lacuna 2]
+- **2026 parcial**: o SINAN extraído vai até as notificações de 23/09/2026 (será atualizado com a reexecução
+  da pipeline do SINAN), e o ano da data de corte é parcial em todas as fontes
+- **2019** incompleto no SI-PNI agregado (o arquivo termina em maio); o TabNet cobre o ano
+- **2017** muda a fonte da cobertura (CPNI para TabNet): parte da queda vem da troca
+- **SINAN preliminar**: o DATASUS revisa a base com o tempo
+- **Base nominal** só a partir de 2020: doses anteriores do paciente não aparecem na numeração

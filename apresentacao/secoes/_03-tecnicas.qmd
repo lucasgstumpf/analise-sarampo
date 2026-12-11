@@ -2,14 +2,31 @@
 
 ## Técnicas utilizadas
 
-| Técnica | Para quê |
-|---|---|
-| [Técnica 1] | [Objetivo] |
-| [Técnica 2] | [Objetivo] |
-| [Técnica 3] | [Objetivo] |
+::: {.tabela-compacta}
+| Técnica | Onde aparece | Para quê |
+|---|---|---|
+| Mapa coroplético | ondas 1997-2026, incidência mensal, variação das doses | onde e quanto |
+| Pequenos múltiplos | ondas, incidência mensal, focos de 2025-2026 | comparar períodos e UFs |
+| Animação com barra de recorte | incidência mensal, municípios ano a ano | seguir o tempo |
+| Cartograma hexagonal | cobertura e incidência por estado | UFs com o mesmo peso |
+| Mapa de calor | cobertura D1 por UF e mês | ver quedas e retomadas |
+| Séries temporais | cobertura e casos no Brasil | tendência nacional |
+| Linha do tempo com bolhas | incidência na cobertura, duração do surto | início, pico e volume |
+| Coroplético bivariado | cobertura e incidência nos municípios | duas variáveis num mapa |
+| PCA (projeção) | trajetórias dos municípios | agrupar trajetórias |
+| Coordenadas paralelas | perfil das UFs | relacionar indicadores |
+| Glifos | casos de 2025-2026 nos municípios | atributos de cada caso |
+| Gráfico de ícones | casos por raça/cor e idade | quem adoeceu |
+
+: {tbl-colwidths="[26,46,28]"}
+:::
 
 ::: notes
-[Fundamentação breve: só o necessário para entender as visualizações dos resultados.]
+Categorias usadas nas notas dos resultados: projeção geométrica (PCA, coordenadas paralelas), iconográfica
+(glifos, gráfico de ícones) e multivariada (coroplético bivariado). Quase todos os gráficos são interativos:
+passar o mouse mostra os valores, e menus ou barras trocam o recorte (detalhe sob demanda).
+A variação das doses combina o mapa com um ranking em barras; os focos de 2025-2026 juntam casos por semana e
+cobertura local, um painel por UF.
 :::
 
 ## Ferramentas

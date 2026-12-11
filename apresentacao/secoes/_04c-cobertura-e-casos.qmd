@@ -12,6 +12,10 @@ import perfil
 
 ## Cobertura vacinal e casos no Brasil de 2007 a 2026 {.interativo}
 
+::: {.como-ler}
+Três painéis no mesmo eixo dos anos: cobertura, casos (escala log) e quantas UFs atingiram a meta.
+:::
+
 ```{python}
 mostrar(historico.serie_nacional())
 ```
@@ -29,6 +33,10 @@ Atenção: a cobertura de 2024-2026 vem da base nominal, sob a suspeita sobre a 
 
 ## Incidência ao longo da linha da cobertura no Brasil {.interativo}
 
+::: {.como-ler}
+A linha é a cobertura de cada ano; as bolhas marcam os anos com casos (maior e mais escura = mais incidência).
+:::
+
 ```{python}
 mostrar(historico.linha_do_tempo_nacional())
 ```
@@ -43,6 +51,10 @@ Atenção: a cobertura de 2024-2026 vem da base nominal, sob a suspeita sobre a 
 :::
 
 ## Cobertura e incidência nos municípios ano a ano {.interativo}
+
+::: {.como-ler}
+A cor junta as duas variáveis (legenda 3 × 3): laranja = cobertura baixa sem casos, roxo escuro = cobertura baixa com casos.
+:::
 
 ```{python}
 mostrar(municipios.mapa_bivariado())
@@ -60,6 +72,10 @@ Atenção: a cobertura de 2024-2026 vem da base nominal, sob a suspeita sobre a 
 :::
 
 ## Perfil das UFs em cinco indicadores {.interativo}
+
+::: {.como-ler}
+Cada linha é um estado cruzando cinco eixos: linhas paralelas entre dois eixos = relação direta; cruzadas = relação inversa.
+:::
 
 ```{python}
 mostrar(perfil.coordenadas_paralelas())
